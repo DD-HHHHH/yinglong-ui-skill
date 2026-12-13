@@ -1,15 +1,21 @@
 # Yinglong UI Skill
 
-The original design evidence is retained in `yinglong/`. The cross-target engine is under development; no unverified implementation is an exact replica.
+**[安装到你的 Codex · 复制这段指令即可开始](INSTALL.md)**
+
+给 Codex 一份可信的 HTML 交互原型，即可调用 `$yinglong-ui-design`。Skill 先走查页面与交互，再通过原始 Title、父级和 Node ID 查询本地设计，逐项匹配组件，最后回放操作并交付一份 HTML。无需逐页提供 Figma 链接。
+
+[全流程与验收](core/prototype.md) · [设计规范和知识库](knowledge/README.md) · [画布目录](knowledge/directory.md) · [项目 Skill](.agents/skills/yinglong-ui-design/SKILL.md)
+
+已验证的自动适配对象是应龙 Arena 数据挖掘交互原型，覆盖任务、记录、个人视图、配置、详情、向导、回放及抽检。其他结构需要 Codex 在当次任务中补充映射和回归用例。保留人工视觉验收和正式审批的区别。
 
 ## 离线设计知识库
 
 从 [资源目录和设计规范](knowledge/README.md) 开始。完整检出后可直接打开 [本地样本](knowledge/index.html)，或运行以下命令。原型转换需要仓库依赖和本机 Chrome。
 
-    python tools/knowledge.py build
+    python tools/setup_skill.py --prepare
     python tools/knowledge.py find --title 数据挖掘 --kind FRAME
     python tools/knowledge.py show drafts 108762:301718 --tree
-    node tools/prototype.mjs "原型.html" ".private/preview"
+    python tools/one_shot.py "原型.html" ".private/run"
 
 原稿已有完整图层时可直接使用仓库。以下流程供补录、增量校准和重新解码使用。
 

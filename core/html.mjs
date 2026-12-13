@@ -35,7 +35,7 @@ export function bind(plan, a, review) {
       r = reviewed.get("dom-" + m.id);
     if (!t?.implementation || !t.detailAvailable || !plan.page) continue;
     const ctx = t.context[0];
-    if (!ctx || (!ctx.exact && !ctx.master && ctx.geometry < 0.4)) continue;
+    if(!ctx || (!r && (t.contextAmbiguous || !(ctx.exact || ctx.field))))continue;
     if (
       !["button", "input", "select"].includes(n.tag) ||
       !["select", "button", "search", "input", "link"].includes(
@@ -99,6 +99,8 @@ export function bind(plan, a, review) {
           : undefined,
       context: ctx.id,
       title: t.node_id,
+      evidence:t.sourceEvidence,
+      sourceVariant: r?JSON.parse(r.source)[1]:t.sourceEvidence==="publication-consistent"?t.sourceBinding.id:null,
       reviewed: !!r,
     });
     m.binding = bindings.at(-1);
@@ -130,6 +132,8 @@ function hydrate(list) {
       if (k !== "class") e.setAttribute(k, v);
     e.dataset.ylContext = b.context;
     e.dataset.ylTitle = b.title;
+    if(b.evidence)e.dataset.ylEvidence=b.evidence;
+    if(b.sourceVariant)e.dataset.ylVariant=b.sourceVariant;
     e.dataset.ylStatus = b.reviewed ? "reviewed" : "preview";
   }
 }

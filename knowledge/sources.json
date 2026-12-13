@@ -5,7 +5,8 @@
     "canvasSHA256": "4ef29a9a1a2327da1c9a47e02cba2b319bdd6cfc5923b552d2f176533aa9dc40",
     "images": 505,
     "crc": "passed",
-    "identicalImages": 505
+    "identicalImages": 505,
+    "originSha256": "ef10eef7234b35b205d49b8517c758cf945e1c14617ca43acd76a163014314c1"
   },
   "drafts": {
     "bytes": 231911598,
@@ -13,6 +14,7 @@
     "canvasSHA256": "83067aaa2141dcc3cc1fe63babb3f145fc005e31ef18cc3448c5c906835017f8",
     "images": 919,
     "crc": "passed",
-    "identicalImages": 919
+    "identicalImages": 919,
+    "originSha256": "c7f2e6023b81da63d228c33ce383af96d94ba4763e87922cc2f708b2520fa3b9"
   }
 }

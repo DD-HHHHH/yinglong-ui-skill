@@ -1,4 +1,22 @@
 {
+  "relationships": {
+    "masters": {
+      "shared-copy-consistent": 4893,
+      "local-or-other-library": 19559,
+      "shared-copy-difference": 2834,
+      "published-consistent": 8358,
+      "published-difference": 7841,
+      "publication-missing": 3
+    },
+    "assetRefs": {
+      "drafts": {
+        "key-version": 169559
+      },
+      "components": {
+        "key-version": 13567
+      }
+    }
+  },
   "partitions": {
     "drafts": 15,
     "components": 79
@@ -13,10 +31,10 @@
     ],
     [
       "drafts",
-      371993,
-      1,
-      42912,
-      8702
+      369892,
+      5,
+      43050,
+      8701
     ]
   ],
   "instancesByMasterType": [
@@ -33,7 +51,7 @@
     [
       "drafts",
       "COMPONENT",
-      71645
+      71760
     ]
   ],
   "variantParents": [
@@ -60,14 +78,14 @@
     [
       "drafts",
       "COMPONENT_SET",
-      42909
+      43047
     ]
   ],
   "references_total_missing": [
     [
       "components",
       "style",
-      111784,
+      125351,
       37
     ],
     [
@@ -78,17 +96,23 @@
     ],
     [
       "drafts",
+      "style",
+      169559,
+      0
+    ],
+    [
+      "drafts",
       "transition",
-      8779,
+      8778,
       2735
     ]
   ],
-  "documents": 70480,
+  "documents": 70623,
   "assets": {
-    "paths": 1443,
-    "unique": 994
+    "paths": 1449,
+    "unique": 1000
   },
-  "observations": 7497,
+  "observations": 7503,
   "definitions": 1700,
   "sameTitleGroups": {
     "CANVAS / different-context": 2,
@@ -133,8 +157,82 @@
     [
       "102586:173399",
       "102586:173402"
+    ],
+    [
+      "102089:104034",
+      "102154:112093"
     ]
   ],
-  "deltaRows": 165,
-  "newIDs": 154
+  "deltaRows": 1397,
+  "newIDs": 1088,
+  "archivedIDs": 3189,
+  "changedIDs": 309,
+  "deltaMedia": {
+    "local-only": 2,
+    "thumbnail": 8,
+    "owner-authorized-publication": 6
+  },
+  "maskedTextNodes": 12,
+  "unresolvedInstanceMasters": [
+    [
+      "components",
+      "114:414",
+      12
+    ],
+    [
+      "components",
+      "114:422",
+      2
+    ],
+    [
+      "components",
+      "114:762",
+      3
+    ],
+    [
+      "components",
+      "139:114",
+      10
+    ],
+    [
+      "components",
+      "16457:34316",
+      1
+    ],
+    [
+      "components",
+      "16457:34317",
+      2
+    ],
+    [
+      "components",
+      "24957:34555",
+      240
+    ],
+    [
+      "components",
+      "24957:34556",
+      240
+    ],
+    [
+      "components",
+      "24957:34557",
+      240
+    ],
+    [
+      "components",
+      "25412:43077",
+      2
+    ],
+    [
+      "components",
+      "50091:536698",
+      2
+    ],
+    [
+      "components",
+      "54031:255250",
+      1
+    ]
+  ]
 }

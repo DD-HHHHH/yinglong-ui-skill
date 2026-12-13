@@ -1,22 +1,11 @@
-// Read only title-selected partitions from the repository's linked-pages export.
+// Read the current title-selected partition, retaining support for legacy private exports.
 import fs from "node:fs";
 import path from "node:path";
 import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 const guid = (g) => g && g.sessionID + ":" + g.localID;
-// Legacy Python exports may include non-finite layout values. Keep raw hashes
-// and distinguish unknown numbers from zero without rewriting quoted text.
-export function parseRecord(line) {
-  try {
-    return JSON.parse(line);
-  } catch (error) {
-    const safe = line.replace(/"(?:[^"\\]|\\.)*"|-?Infinity|NaN/g, (x) =>
-      x.startsWith('"') ? x : "null",
-    );
-    if (safe === line) throw error;
-    return JSON.parse(safe);
-  }
-}
+import { records, parseRecord, styleReferences } from "./current-layers.mjs";
+export { parseRecord };
 const cache = new Map();
 export function library(
   t,
@@ -52,16 +41,16 @@ export function library(
   const p = pages[0],
     file = useBundled ? p.nodes_file : path.join(dir, p.nodes_file);
   const binary = fs.readFileSync(file);
-  if (
-    useBundled &&
-    createHash("sha256").update(binary).digest("hex") !== p.sha256
-  )
-    throw Error("partition changed: " + file);
+  function* prior(){
+    for(const line of gunzipSync(binary).toString().trimEnd().split(/\r?\n/)){
+      const item=parseRecord(line);
+      yield {r:item.record, id:item.id, recordSha256:createHash("sha256").update(line).digest("hex")};
+    }
+  }
   const rows = new Map();
-  for (const line of gunzipSync(binary).toString().trimEnd().split("\n")) {
-    const item = parseRecord(line);
-    const id = item.id,
-      r = useBundled ? item : item.record;
+  for(const entry of (useBundled ? records(file,binary) : prior())){
+    const {r,recordSha256,revision}=entry;
+    const id=useBundled?r.id:entry.id;
     if (rows.has(id) || guid(r.guid) !== id)
       throw Error("invalid identity " + id);
     rows.set(id, {
@@ -69,7 +58,7 @@ export function library(
       parent: guid(r.parentIndex?.guid),
       name: r.name,
       type: r.type,
-      recordSha256: createHash("sha256").update(line).digest("hex"),
+      recordSha256,revision,
       children: [],
       r,
     });
@@ -148,6 +137,9 @@ export function describeSource(t, id) {
     nodes.push({
       ...info,
       children,
+      styles:styleReferences("components",r),
+      variants:r.variantPropSpecs,
+      interactions:r.prototypeInteractions,
       fields: Object.fromEntries(
         Object.entries(r).filter(([key]) =>
           /size|stack|padding|component|prototype|interaction|transition|styleId|paint|radius|symbolData|boundVariable|font/i.test(

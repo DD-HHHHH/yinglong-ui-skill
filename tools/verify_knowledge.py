@@ -16,11 +16,26 @@ def check(c):
     names=collections.defaultdict(list)
     signatures=collections.defaultdict(list)
     expected=set()
-    delta=read("knowledge/updates.json")
-    overlay_titles={**delta["rename"],**{row[0]:row[3] for row in delta["rows"]}}
+    delta, parts = revision()
+    assert meta["deltaSha256"] == delta["sha256"]
+    assert c.execute("SELECT sha FROM identity").fetchone()[0] == delta["sha256"]
+    for ns, receipt in delta["sources"].items():
+        assert receipt["current"]["records"] == meta["counts"][ns]
+        pairs = {i for file, part in parts.items() if file.startswith(SOURCES[ns]+"/") for i in part["remove"]}
+        assert pairs == {i for i, in c.execute("SELECT id FROM archived WHERE ns=?", (ns,))}
+        assert len(pairs) == receipt["nodes"]["missing"]
+        for h, info in receipt["assets"].items():
+            if info.get("path"):
+                p = ROOT / info["path"]
+                assert p.stat().st_size == info["bytes"] and digest(p.read_bytes()) == info["sha256"]
+                assert info["scope"] == "owner-authorized-publication" and info["nodes"]
+                for i in info["nodes"]:
+                    assert c.execute("SELECT 1 FROM edge WHERE ns=? AND id=? AND relation='image' AND target=?", (ns,i,h)).fetchone()
+            else:
+                assert info["scope"] == "local-only" and h not in IMAGES[ns]
     def sql(q):
         return [list(x) for x in c.execute(q)]
-    actual=sql("SELECT ns,count(*),sum(title=''),sum(variant),sum(hasInteraction) FROM resource WHERE source!='knowledge/updates.json' GROUP BY ns")
+    actual=sql("SELECT ns,count(*),sum(title=''),sum(variant),sum(hasInteraction) FROM resource GROUP BY ns")
     assert dict((x[0],x[1]) for x in actual)==meta["counts"]
     for ns in SOURCES:
         for part in meta[ns]:
@@ -47,7 +62,7 @@ def check(c):
                     r=graph[key]
                     counts[role(r)]+=1
                     if role(r)=="INSTANCE" and master(r):links[master(r)]+=1
-                    refs.update(v for v in styles(r).values() if v)
+                    refs.update(v for v in styles(r,ns).values() if v)
                     if r.get("prototypeInteractions"):events.append([key,destinations(r)])
                     assets.update(images(r))
                     # Exact equivalence except identity, edit metadata and absolute placement of the board.
@@ -56,8 +71,13 @@ def check(c):
                     return digest(js([normalized,[visit(ch) for ch in r["children"]]]).encode())
                 sig=visit(i)
                 signatures[sig].append(i)
-                samples.append(dict(page=page,id=i,title=n.get("name",""),current=overlay_titles.get(i,n.get("name","")),archived=i in delta["absent"],
+                samples.append(dict(page=page,id=i,title=n.get("name",""),previousTitle=delta["sources"][ns]["previousTitles"].get(i),
                     size=n.get("size"),nodes=sum(counts.values()),instances=counts["INSTANCE"],masters=links,styles=sorted(refs),actions=events,images=sorted(assets)))
+    verify_layers(meta)
+    results["relationships"]=relations()["summary"]
+    for src,(target,page,basis,diff) in relations()["masters"].items():
+        assert c.execute("SELECT 1 FROM resource WHERE ns='drafts' AND kind='COMPONENT' AND id=?",(src,)).fetchone()
+        assert c.execute("SELECT 1 FROM resource WHERE ns='components' AND kind='COMPONENT' AND id=? AND page=?",(target,page)).fetchone()
     results["partitions"]={s:len(meta[s]) for s in SOURCES}
     results["sourceRows_emptyTitles_variants_interactions"]=actual
     results["instancesByMasterType"]=sql("""SELECT r.ns,p.kind,count(*) FROM resource r LEFT JOIN resource p ON p.ns=r.ns AND p.id=r.master
@@ -71,7 +91,7 @@ def check(c):
         for item in tar:expected.remove(item.name)
     assert not expected
     for s,h in c.execute("select distinct ns,target from edge where relation='image'"):
-        assert h in IMAGES[s],(s,h)
+        assert h in IMAGES[s] or delta["sources"][s]["assets"].get(h,{}).get("scope")=="local-only",(s,h)
     assets=packed("assets")
     files=set()
     for h,paths in assets.items():
@@ -98,8 +118,15 @@ def check(c):
     results["sameTitleGroups"]=groups
     results["businessFrames"]=len(samples)
     results["equivalentFrameGroups"]=[ids for ids in signatures.values() if len(ids)>1]
-    results["deltaRows"]=len(delta["rows"])
-    results["newIDs"]=sql("select count(*) from resource where sha is null")[0][0]
+    results["deltaRows"]=sum(len(p["write"]) for p in parts.values())
+    results["newIDs"]=sum(len(p["added"]) for p in parts.values())
+    results["archivedIDs"]=sum(len(p["remove"]) for p in parts.values())
+    results["changedIDs"]=results["deltaRows"]-results["newIDs"]
+    results["deltaMedia"]=dict(collections.Counter("thumbnail" if i.get("thumbnailOf") else i["scope"]
+        for source in delta["sources"].values() for i in source["assets"].values()))
+    results["maskedTextNodes"]=sum(len(item["redacted"]) for item in delta["sources"].values())
+    results["unresolvedInstanceMasters"]=sql("""SELECT r.ns,r.master,count(*) FROM resource r LEFT JOIN resource p ON p.ns=r.ns AND p.id=r.master
+        WHERE r.kind='INSTANCE' AND p.id IS NULL GROUP BY r.ns,r.master ORDER BY r.ns,r.master""")
     return results,samples
 
 if __name__=="__main__":

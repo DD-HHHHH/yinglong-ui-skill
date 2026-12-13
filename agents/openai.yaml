@@ -1,0 +1,7 @@
+interface:
+  display_name: "应龙 UI 设计"
+  short_description: "读取应龙本地设计库，逐页重建并验证交互原型，交付单文件 HTML"
+  brand_color: "#5755FF"
+  default_prompt: "用 $yinglong-ui-design 逐页核对我提供的可信 HTML 原型，保留业务数据与交互，按应龙原稿重建并完成浏览器验收，最后只交付一份 HTML。"
+policy:
+  allow_implicit_invocation: true

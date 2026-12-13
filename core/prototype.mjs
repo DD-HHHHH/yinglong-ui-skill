@@ -1,8 +1,8 @@
 import fs from "node:fs";
-import { gunzipSync } from "node:zlib";
+import { catalog, packed, records, styleReferences } from "./current-layers.mjs";
 import { createHash } from "node:crypto";
 import { supported } from "../packages/shared/model.mjs";
-import { library, parseRecord } from "./library.mjs";
+import { library } from "./library.mjs";
 const read = (p) => fs.readFileSync(p, "utf8"),
   json = (p) => JSON.parse(read(p));
 const norm = (s) =>
@@ -12,7 +12,37 @@ const norm = (s) =>
 const guid = (g) => g && g.sessionID + ":" + g.localID;
 const digest = (x) =>
   createHash("sha256").update(JSON.stringify(x)).digest("hex");
-const source = "yinglong/Drafts/";
+const graphCache=new Map();
+let frameIndex;
+function pageGraph(file){
+ if (graphCache.has(file))return graphCache.get(file);
+ const graph=new Map();
+ for(const {r} of records(file)){
+   if(graph.has(r.id))throw Error("duplicate ID "+r.id);
+   graph.set(r.id,r);
+ }
+ for(const n of graph.values()){
+   for(const id of n.children){
+     const child=graph.get(id);
+     if(!child || guid(child.parentIndex?.guid)!==n.id) throw Error("wrong parent "+id);
+   }
+ }
+ if(graphCache.size>=2)graphCache.delete(graphCache.keys().next().value);
+ graphCache.set(file,graph);
+ return graph;
+}
+function textValues(n){
+ return [n.textData?.characters,...(n.symbolData?.symbolOverrides||[]).filter(o=>o.visible!==false).map(o=>o.textData?.characters)].map(norm).filter(Boolean);
+}
+function visibleTree(tree) {
+ const invisible=new Set();
+ return tree.filter(n=>{
+   if(n.visible===false||n.opacity===0||n.isSoftDeleted||n.phase==="REMOVED"||invisible.has(guid(n.parentIndex?.guid))){
+     invisible.add(n.id);return false;
+   }
+   return true;
+ });
+}
 export function walk(root, map, seen = new Set()) {
   if (!root || seen.has(root.id))
     throw Error("missing or repeated child " + root?.id);
@@ -28,50 +58,43 @@ export function retrieve(a, viewport) {
       .filter((x) => x.length >= 2 && x.length < 40),
   );
   const title = norm(a.title.split(/[·|—]/)[0]);
-  const changes = json("knowledge/updates.json");
-  const names = new Map(changes.rows.map((row) => [row[0], row[3]]));
-  const pages = Object.entries(json(source + "pages.json"))
-    .map(([id, name]) => {
-      const live = names.get(id.replace("-", ":"));
-      const t = norm(live || name);
-      return {
-        id,
-        name,
-        score: !t
-          ? 0
-          : title === t || title === norm(name)
-            ? 100
-            : title.includes(t) || (t.includes(title) && title)
-              ? 60
-              : words.has(t)
-                ? 10
-                : 0,
-      };
-    })
-    .sort((x, y) => y.score - x.score);
-  const boards = [],
-    trees = new Map();
-  for (const p of pages.filter((x) => x.score && x.score === pages[0].score)) {
-    const file = source + "layers/" + p.id + ".jsonl.gz";
-    const index = read(source + "pages/" + p.id + ".md");
-    const rows = gunzipSync(fs.readFileSync(file))
-      .toString()
-      .trim()
-      .split("\n")
-      .map(parseRecord);
-    const map = new Map(rows.map((r) => [r.id, r]));
-    if (map.size !== rows.length) throw Error("duplicate IDs");
-    const root = map.get(p.id.replace("-", ":"));
-    for (const id of root.children) {
-      if (changes.absent.includes(id)) continue;
-      const b = map.get(id);
-      if (b.type !== "FRAME" || !index.includes(id)) continue;
-      const tree = walk(b, map),
-        texts = new Set(
-          tree.map((n) => norm(n.textData?.characters)).filter(Boolean),
-        );
+  const {meta}=catalog();
+  frameIndex??=packed("samples");
+  const headings=new Set(a.nodes.filter(n=>n.visible && (/^h[1-3]$/.test(n.tag) || n.role==="heading" || /page-title/.test(n.attr?.class||""))).map(n=>norm(n.text||n.label)).filter(Boolean));
+  function scoreTitle(name,primary) {
+    const t=norm(name);
+    if(!t || t.length<2 || /^(frame|group)[0-9]*$/.test(t))return 0;
+    if(t===title)return primary?100:95;
+    if(headings.has(t))return 85;
+    if(title && (title.includes(t) || (title.length>=2 && t.includes(title))))return primary?65:60;
+    return words.has(t)?(primary?22:10):0;
+  }
+  const pages=meta.drafts.filter(p=>!["0:2","root"].includes(p.page)).map(p=>{
+    const samples=frameIndex.filter(x=>x.page===p.page);
+    const pageScore=Math.max(scoreTitle(p.title,true),scoreTitle(p.previousTitle,true),...p.title.split(/[、，/]/).map(t=>scoreTitle(t,true)));
+    const boardScore=Math.max(0,...samples.map(b=>Math.max(scoreTitle(b.title,false),scoreTitle(b.previousTitle,false))));
+    return {id:p.page,name:p.title,previousTitle:p.previousTitle,file:p.file,score:Math.max(pageScore,boardScore),pageScore,boardScore};
+  }).sort((a,b)=>b.score-a.score);
+  const boards=[], trees=new Map();
+  for(const p of pages.filter(x=>x.score && (x.score===pages[0].score || (x.score>=85 && pages[0].score>=85)))){
+    const file=p.file;
+    const map=pageGraph(file);
+    const root=map.get(p.id);
+    if(!root || root.type!=="CANVAS" || root.name!==p.name)throw Error("stale canvas title "+p.id);
+    const indexed=new Map(frameIndex.filter(f=>f.page===p.id).map(f=>[f.id,f]));
+    for(const id of root.children){
+      const b=map.get(id);
+      if(b.type!=="FRAME" || b.visible===false || b.isSoftDeleted || !b.size?.x || !b.size?.y)continue;
+      const facts=indexed.get(id);
+      if(!facts||facts.title!==b.name)throw Error("stale board "+id);
+      const boardTitleScore=Math.max(scoreTitle(b.name,false),scoreTitle(facts.previousTitle,false));
+      if(p.pageScore<60 && p.boardScore>p.pageScore && boardTitleScore!==p.boardScore)continue;
+      const tree=walk(b,map);
+      if(tree.length!==facts.nodes)throw Error("incomplete board "+id);
+      const visible=visibleTree(tree);
+      const texts=new Set(visible.flatMap(textValues));
       const hits = [...words].filter((x) => texts.has(x));
-      const names = tree
+      const names = visible
         .map((n) => n.name)
         .join(" ")
         .toLowerCase();
@@ -92,7 +115,7 @@ export function retrieve(a, viewport) {
         (n) => n.visible && kind(n) === "Card" && n.w > 160 && n.h > 80,
       ).length;
       const tileGroups = new Map();
-      for (const node of tree)
+      for (const node of visible)
         if (
           node.size?.x > b.size.x * 0.12 &&
           node.size.x < b.size.x * 0.45 &&
@@ -111,15 +134,16 @@ export function retrieve(a, viewport) {
       const cardScore = cardCount >= 3 && repeat >= 3 ? 18 : 0;
       const score =
         cardScore +
-        (norm(changes.rename[id] || b.name) === norm(p.name) ? 30 : 0) +
+        (boardTitleScore>=85?30:boardTitleScore>=60?14:0) +
         hits.length * 2 +
         structure.length * 3 +
         geometry * 10;
       boards.push({
         id,
-        title: changes.rename[id] || b.name,
-        snapshotTitle: b.name,
-        parent: p.id.replace("-", ":"),
+        title:b.name,
+        snapshotTitle:facts.previousTitle||b.name,
+        parent:p.id,
+        titleScore:boardTitleScore,
         file,
         size: b.size,
         hits,
@@ -229,16 +253,18 @@ function variants(t) {
   return cache.get(t.path);
 }
 const ratio = (a, b) => (a && b ? Math.min(a, b) / Math.max(a, b) : 0);
-export function plan(a, result) {
+export function plan(a, result,symbols=[]) {
+  const masters=new Map(symbols.map(s=>[s.id,s]));
   const { best, trees } = result,
     tree = trees.get(best?.id) || [];
   prepare(tree);
+  const visible=visibleTree(tree);
   const modules = a.nodes.filter(region).map((n) => {
     const scope = a.nodes.slice(n.id, n.id + 1 + count(n, a.nodes));
     const words = new Set(
       scope.map((x) => norm(x.text || x.label)).filter((s) => s.length >= 2),
     );
-    const candidates = tree
+    const candidates = visible
       .filter((x) => x.size && ["FRAME", "INSTANCE", "GROUP"].includes(x.type))
       .map((x) => {
         const hits = treeWords.get(x.id) || [];
@@ -273,15 +299,28 @@ export function plan(a, result) {
     const candidates = titles.map((t) => {
       const lib = library(t);
       const terms = t.title.split(" ").map(norm).filter(Boolean);
-      const context = tree
+      const publishedFor=x=>{
+        const local=masters.get(guid(x.symbolData?.symbolID));
+        const pub=local?.publication;
+        if(pub?.basis!=="published" || pub.page!==lib?.page.page_node_id)return null;
+        const source=lib.rows.get(pub.id);
+        if(!source || source.type!=="SYMBOL" || source.hidden)return null;
+        return {...pub,hash:source.recordSha256,version:source.r.publishedVersion,localVersion:local.version,styles:styleReferences("components",source.r)};
+      };
+      const context = visible
         .filter(
           (x) =>
-            terms.some((s) => norm(x.name).includes(s)) &&
+            (publishedFor(x) || terms.some((s) => norm(x.name).includes(s))) &&
             ["FRAME", "INSTANCE", "SYMBOL"].includes(x.type),
         )
         .map((x) => {
           const hits = treeWords.get(x.id) || [];
-          const exact = hits.includes(norm(n.label)) && !!n.label;
+          const label=norm(n.label);
+          const exact = !!label&&hits.includes(label);
+          const termsFromSource=textValues(x);
+          const field=termsFromSource.some(s=>s.length>=2 && label.replace(/^(搜索|查询|请选择|请输入)/,"")===s);
+          const publication=publishedFor(x);
+          const local=masters.get(guid(x.symbolData?.symbolID));
           const geometry = ratio(n.w, x.size?.x) * ratio(n.h, x.size?.y);
           const inModule =
             module?.candidates.some((y) => branches.get(y.id)?.has(x.id)) ||
@@ -295,15 +334,22 @@ export function plan(a, result) {
             type: x.type,
             componentKey: x.componentKey ?? null,
             size: x.size,
-            exact,
+            exact,field,publication,
+            sourceTerms:termsFromSource,
+            status: local?.status || (x.type==="FRAME"?"frame-only":"unresolved"),
+            styles:styleReferences("drafts",x),
             geometry,
             inModule,
-            score: 4 * Number(exact) + geometry + Number(inModule),
+            score: 5 * Number(exact) + 3 * Number(field) + geometry + Number(inModule) + Number(!!publication)*0.6,
           };
         })
         .sort((x, y) => y.score - x.score)
         .slice(0, 3);
       const pixel = a.png && n.visible ? sample(a.png, n) : null;
+      const top=context[0];
+      const conflicting=context.length>1 && Math.abs(context[0].score-context[1].score)<1e-6;
+      const identified=top && !conflicting && (top.exact || top.field);
+      const published=identified?top.publication:null;
       const options = variants(t)
         .map((v) => {
           const geometry = ratio(n.w, v.w) * ratio(n.h, v.h);
@@ -328,7 +374,9 @@ export function plan(a, result) {
                   Math.sqrt(3)
               : null;
           const spacing = v.gap != null && parseFloat(n.style.gap) === v.gap;
+          const reference = v.id===published?.id;
           const score =
+            (reference?16:0)+
             geometry * 4 +
             Number(status) +
             Number(radius) * 0.5 +
@@ -336,7 +384,7 @@ export function plan(a, result) {
             (visual || 0) +
             Number(spacing) * 0.5;
           return {
-            ...v,
+            ...v,reference,
             visual,
             spacing,
             geometry,
@@ -351,17 +399,19 @@ export function plan(a, result) {
       return {
         ...t,
         context,
+        contextAmbiguous:conflicting,
+        sourceEvidence:!identified?"unresolved":published?(published.differences.length?"publication-difference":"publication-consistent"):(top.type==="FRAME"?"frame-only":"context-only"),
+        sourceBinding:published || null,
         options,
         pixel,
         partition: lib?.page ?? null,
         variantCount: variants(t).length,
-        ambiguous: options.length > 1 && options[0].score === options[1].score,
-        detailAvailable: fs.existsSync(t.path),
+        ambiguous: conflicting || options.length > 1 && options[0].score === options[1].score,
+        detailAvailable: !!lib?.rows.size,
         implementation: supported.includes(k.toLowerCase())
           ? k.toLowerCase()
           : null,
-        confidence:
-          context.length && options.length ? "candidate" : "insufficient",
+        confidence:identified && options.length ? "candidate" : "insufficient",
         approval: "unverified",
       };
     });
@@ -399,7 +449,11 @@ export function plan(a, result) {
           ? "no instance evidence"
           : !candidates[0].options.length
             ? "no symbol evidence"
-            : "variant or approval unresolved";
+            : candidates[0].contextAmbiguous
+              ? "ambiguous instance"
+              : candidates[0].sourceBinding?.differences.length
+                ? "published variant differs from local copy"
+                : candidates[0].sourceEvidence==="frame-only"?"frame without component identity":"variant or approval unresolved";
     mappings.push(row);
   }
   return { page: best, modules, mappings };
@@ -410,12 +464,13 @@ export function prepare(tree) {
   treeWords.clear();
   branches.clear();
   const map = new Map(tree.map((x) => [x.id, x]));
+  const visible=new Set(visibleTree(tree).map(n=>n.id));
   for (const n of tree) {
-    const descendants = walk(n, map);
+    const descendants = walk(n, map).filter(n=>visible.has(n.id));
     branches.set(n.id, new Set(descendants.map((x) => x.id)));
     treeWords.set(n.id, [
       ...new Set(
-        descendants.map((x) => norm(x.textData?.characters)).filter(Boolean),
+        descendants.flatMap(textValues),
       ),
     ]);
   }

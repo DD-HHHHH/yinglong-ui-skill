@@ -2,16 +2,11 @@
 from knowledge import *
 
 def generate():
-    data=read("knowledge/updates.json")
     graph={r["id"]:r for r,h in stream("yinglong/Drafts/layers/108730-195846.jsonl.gz")}
-    for i,parent,kind,_,x,y,w,h,visible in data["rows"]:
-        if i in graph or x is None:continue
-        graph[i]=dict(id=i,name=_,type=kind,visible=visible,size=dict(x=w,y=h),children=[],transform=dict(m02=x,m12=y))
-        if parent in graph:graph[parent]["children"].append(i)
     boards={}
     for i in graph["108730:195846"]["children"]:
         board=graph[i]
-        if i in data["absent"] or data["rename"].get(i,board.get("name")) not in ("数据挖掘","任务概览"):continue
+        if board.get("name") not in ("数据挖掘","任务概览"):continue
         blocks=[]
         def collect(key,base):
             n=graph[key]

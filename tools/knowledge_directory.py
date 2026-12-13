@@ -14,22 +14,23 @@ def category(ns,i,title,existing):
     return title.strip()
 def directory(meta,out):
     delta=json.loads((ROOT/"knowledge/updates.json").read_text("utf8"))
-    latest={r[0]:r[3] for r in delta["rows"] if r[2]=="PAGE"}
-    lines=["# 两份应龙 Figma 文件的完整分类目录","","分类沿用组件清单和业务原画布。表内省略首尾空格，机器目录保留原值。组件数按 SYMBOL 统计，包含变体。分隔符、内部母版和空白页也可按 ID 检索。","","[查询说明](README.md) · [机器目录](catalog.json) · [验收数据](coverage.json)",""]
+    meta["deltaSha256"]=delta["sha256"]
+    lines=["# 两份应龙 Figma 文件的完整分类目录","","分类沿用组件清单和业务原画布。表内省略首尾空格，机器目录保留原值。表内统计为合并增量后的当前版本，链接指向基础分片，完整节点请用查询命令读取。组件数按 SYMBOL 统计，包含变体。分隔符、内部母版和空白页也可按 ID 检索。","","[查询说明](README.md) · [机器目录](catalog.json) · [验收数据](coverage.json)",""]
     for ns,(name,entry) in FILES.items():
         pages=meta[ns]
         key=meta["source"]["figma_file_key" if ns=="components" else ns]
         lines.extend([f"## {name}","","入口 "+entry+" · "+key+f" · {len(pages)-1} 个画布和 1 个文档根",""])
         for p in pages:
             p["category"]=category(ns,p["page"],p["title"],p.get("category"))
-            if p["page"] in latest:p["currentTitle"]=latest[p["page"]]
+            previous=delta["sources"][ns]["previousTitles"].get(p["page"])
+            if previous:p["previousTitle"]=previous
         for group in sorted({p["category"] for p in pages}):
             rows=[p for p in pages if p["category"]==group]
             lines.extend(["### "+LABELS.get(group,group)+"","", "| 原始 Title | Canvas ID | 重点节点 | 记录 | Frame | 组件集 | 组件 | 实例 | 变体记录 | 交互节点 |","|---|---|---|---:|---:|---:|---:|---:|---:|---:|"])
             for p in rows:
                 kind=p["types"];e=p["evidence"]
                 label=p["title"].strip().replace("|","\\|") or "（空白）"
-                if p.get("currentTitle"):label+=" → "+p["currentTitle"]
+                if p.get("previousTitle"):label=p["previousTitle"]+" → "+label
                 rid=p["page"] if p["page"]!="root" else "0:0"
                 cells=[f"[{label}](../{p['file']})",rid,p.get("target") or "—",p["rows"],*[kind.get(k,0) for k in ["FRAME","COMPONENT_SET","COMPONENT","INSTANCE"]],e.get("variants",0),e.get("interactions",0)]
                 lines.append("| "+" | ".join(map(str,cells))+" |")

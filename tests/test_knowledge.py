@@ -12,30 +12,42 @@ class Directory(unittest.TestCase):
             self.assertEqual(len(pages),count+1)
             self.assertTrue(all(p["category"] and (kb.ROOT/p["file"]).exists() for p in pages.values()))
             self.assertEqual(set(pages)-{"root"},{k.replace("-",":") for k in kb.read(kb.SOURCES[ns]+"/pages.json")})
-        self.assertEqual(kb.read("knowledge/coverage.json")["newIDs"],154)
+        self.assertEqual(kb.read("knowledge/coverage.json")["newIDs"],1088)
 
-    def test_persisted_updates(self):
-        with kb.contextlib.closing(sqlite3.connect(":memory:")) as c:
-            c.executescript("""
-                CREATE TABLE resource(ns,id,title,kind,parent,page,master,source,sha,hidden,variant,hasInteraction,PRIMARY KEY(ns,id));
-                CREATE TABLE canvas(ns,page,original,category,target);
-                INSERT INTO canvas VALUES('drafts','108730:195846','数据挖掘','数据挖掘',NULL);
-                INSERT INTO canvas VALUES('drafts','108870:124080','卡包','卡包',NULL);
-                INSERT INTO resource VALUES('drafts','108840:372060','数据挖掘','FRAME','108730:195846','108730:195846',NULL,'test','test',0,0,0);
-                INSERT INTO resource VALUES('drafts','child','child','TEXT','108840:372060','108730:195846',NULL,'test','test',0,0,0);
-            """)
+    def test_media_and_versions(self):
+        meta,parts=kb.revision()
+        self.assertEqual(sum(len(p["remove"])for p in parts.values()),3189)
+        media=meta['sources']['drafts']['assets']
+        allowed=[i for i in media.values() if i.get("scope")=="owner-authorized-publication" and not i.get("thumbnailOf")]
+        self.assertEqual(len(allowed),6)
+        for item in allowed:
+            self.assertEqual(kb.digest((kb.ROOT/item["path"]).read_bytes()),item["sha256"])
+        for item in media.values():
+            if item.get("scope")=="local-only":self.assertNotIn("path",item)
+
+    @unittest.skipUnless(kb.DEFAULT.exists(),"requires knowledge.py build")
+    def test_revision_and_master_expansion(self):
+        with kb.contextlib.closing(sqlite3.connect(kb.DEFAULT)) as c:
             c.row_factory=sqlite3.Row
-            kb.overlay(c)
-            self.assertFalse(kb.search(c,title="child"))
-            self.assertEqual(len(kb.search(c,title="child",history=True)),1)
-            self.assertEqual(len(kb.detail(c,"drafts","108922:390940",True)["nodes"]),143)
+            for ns,n in (("drafts",14),("components",78)):
+                self.assertEqual(len(kb.detail(c,ns,"0:0",True)["partitions"]),n)
+            self.assertFalse(kb.search(c,ns="drafts",node="108840:372060"))
+            old=kb.detail(c,"drafts","108840:372060",True,snapshot=True)
+            self.assertEqual(len(old["nodes"]),905)
+            page=kb.detail(c,"drafts","108840:373693",True)
+            self.assertEqual(page["titleAtSnapshot"],"进度详情")
+            self.assertEqual(page["title"],"数据挖掘")
+            self.assertEqual(kb.where_used(c,"components","31407:125045")["count"],434)
+            data=kb.include_masters(c,kb.detail(c,"drafts","108922:390940",True))
+            self.assertGreater(len(data["expandedMasters"]),0)
+            self.assertTrue(all(m["nodes"][0]["id"]==m["id"] for m in data["expandedMasters"]))
 
     @unittest.skipUnless(kb.DEFAULT.exists(),"requires knowledge.py build")
     def test_real_queries_after_reopen(self):
         with kb.contextlib.closing(sqlite3.connect(kb.DEFAULT)) as c:
             c.row_factory=sqlite3.Row
             self.assertEqual(len(kb.search(c,ns="drafts",title="数据挖掘",kind="FRAME",parent="108730:195846")),6)
-            self.assertEqual(len(kb.detail(c,"drafts","108922:390940",True)["nodes"]),143)
+            self.assertEqual(len(kb.detail(c,"drafts","108922:390940",True)["nodes"]),130)
             self.assertEqual(kb.search(c,title="番外设计-卡包",kind="CANVAS")[0]["id"],"108870:124080")
             self.assertTrue(kb.search(c,keyword="筛选器",category="06-form-input",kind="CANVAS"))
             button=kb.detail(c,"components","22709:33461",True)

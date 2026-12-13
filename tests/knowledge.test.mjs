@@ -69,7 +69,7 @@ test(
       assert.equal(await face.getAttribute("src"), "22709-33245.png");
       await page.getByText("任务概览", { exact: true }).click();
       assert.match(await page.locator("#query").innerText(), /108922:390940/);
-      assert.equal(await page.locator("#board rect").count(), 122);
+      assert.equal(await page.locator("#board rect").count(), 109);
       assert.deepEqual(errors, []);
       if (process.env.YL_DEMO_SHOT)
         await page.screenshot({

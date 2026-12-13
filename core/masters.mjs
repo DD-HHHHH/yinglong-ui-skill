@@ -1,8 +1,4 @@
-import fs from "node:fs";
-import { createGunzip } from "node:zlib";
-import { createInterface } from "node:readline";
-import { createHash } from "node:crypto";
-import { parseRecord } from "./library.mjs";
+import {catalog,selectIDs,relations,styleReferences} from "./current-layers.mjs";
 // Stream exact IDs only. A Drafts symbol ID cannot identify a component in
 // another Figma document unless a stable key or a reviewed mapping links it.
 export async function masters(tree) {
@@ -20,31 +16,32 @@ export async function masters(tree) {
       });
     wanted.get(id).instances.push(n.id);
   }
-  const directory = "yinglong/Drafts/layers";
-  let remaining = wanted.size;
-  for (const name of fs
-    .readdirSync(directory)
-    .filter((f) => f.endsWith(".jsonl.gz"))) {
-    if (!remaining) break;
-    const source = directory + "/" + name;
-    const stream = fs.createReadStream(source).pipe(createGunzip());
-    const lines = createInterface({ input: stream, crlfDelay: Infinity });
-    for await (const line of lines) {
-      const id = /^\{"id":"([^"]+)"/.exec(line)?.[1];
-      const match = wanted.get(id);
-      if (!match || match.status !== "missing") continue;
-      const record = parseRecord(line);
+  const {meta}=catalog();
+  const data=relations();
+  const remaining=new Set(wanted.keys());
+  // Internal symbols are concentrated on the internal-only canvas.
+  const pages=[...meta.drafts].sort((a,b)=>(b.types.COMPONENT||0)-(a.types.COMPONENT||0));
+  for(const p of pages){
+    if(!remaining.size)break;
+    if(!p.types.COMPONENT)continue;
+    const source=p.file;
+    for (const {r:record,recordSha256} of await selectIDs(source,remaining)) {
+      const id=record.id,match=wanted.get(id);
+      const ref=data.masters[id];
+      const publication=ref?Object.fromEntries(data.masterColumns.map((key,n)=>[key,ref[n]])):null;
       Object.assign(match, {
-        source,
-        status: record.type === "SYMBOL" ? "local-symbol" : "reference-only",
-        name: record.name,
-        type: record.type,
-        key: record.componentKey || record.key,
-        hash: createHash("sha256").update(line).digest("hex"),
-        properties: record.componentPropDefs,
-        children: record.children,
+        source,page:p.page,publication,
+        status:record.type==="SYMBOL"?"local-symbol":"reference-only",
+        name:record.name,type:record.type,
+        hash:recordSha256,
+        properties:record.componentPropDefs,
+        variantValues:record.variantPropSpecs,
+        version:record.sharedSymbolVersion,
+        interactions:record.prototypeInteractions,
+        styles:styleReferences("drafts",record),
+        children:record.children,
       });
-      remaining--;
+      remaining.delete(id);
     }
   }
   return [...wanted.values()];

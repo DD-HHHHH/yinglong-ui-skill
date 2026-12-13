@@ -177,6 +177,18 @@ try {
       .map((n) => n.id),
   };
   save("manifest", manifest);
+  // Gate domain-specific traversal on a live prototype, before consulting any board.
+  if (process.env.YL_COMPLETE === "1") {
+    const classes = new Set(a.nodes.flatMap(n => (n.attr.class || "").split(/\s+/)));
+    const shape = ["app-shell", "main-tabs", "task-table", "mining-page-title", "task-code-line"];
+    const routes = ["task-workspace", "replay-page", "wizard-foot", "mining-config-menu"];
+    const supported = shape.every(x => classes.has(x)) && routes.every(x => html.includes(x));
+    save("scope", {supported, shape, routes, source:manifest.sha256});
+    if (supported) {
+      const run=spawnSync(process.execPath,["tools/arena-flows.mjs",input,out,"source"],{stdio:"inherit"});
+      if (run.status !== 0) throw Error("Source journey gaps. Review source-journeys.json and adapt before rendering.");
+    }
+  }
   const result = retrieve(a, viewport),
     tree = result.trees.get(result.best?.id) || [];
   save("retrieval", {
@@ -192,7 +204,7 @@ try {
   save("masters", symbols);
   const libraryStatus = ensureLibrary();
   save("library", libraryStatus);
-  const p = plan(a, result);
+  const p = plan(a, result, symbols);
   const states = actions
     .filter((x) => x.changed)
     .map((x) => {
@@ -211,6 +223,7 @@ try {
           ),
       );
       const contexts = retrieve({ ...state, title: a.title }, viewport);
+      const statePlan=plan(state,contexts,contexts.best?.id===result.best?.id?symbols:[]);
       const entries = additions.filter((n) => region(n) || kind(n));
       const groups = [...new Set(entries.map(kind).filter(Boolean))];
       const linked = groups.map((term) => ({
@@ -229,6 +242,7 @@ try {
           parent: n.parent,
           label: n.label,
           kind: kind(n),
+          candidates:statePlan.mappings.find(m=>m.id===n.id)?.candidates.map(t=>({title:t.title,target:t.node_id,context:t.context.map(c=>c.id),variants:t.options.map(v=>v.id),source:t.sourceBinding,approval:t.approval})),
           decision: "pending",
         })),
         linked,
@@ -240,11 +254,7 @@ try {
       for (const c of t.context) {
         const origin = symbols.find((s) => s.id === c.master);
         c.masterStatus = origin?.status || "no-master";
-        c.libraryBinding = origin?.key
-          ? t.options
-              .filter((v) => v.componentKey === origin.key)
-              .map((v) => v.id)
-          : [];
+        c.libraryBinding = c.publication?.basis==="published" && !c.publication.differences.length && (c.exact||c.field) && !t.contextAmbiguous?[c.publication.id]:[];
       }
   const evidence = {};
   for (const m of p.mappings)

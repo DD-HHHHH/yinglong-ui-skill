@@ -1,1 +1,1594 @@
-{"date":"2026-12-12","namespace":"drafts","basis":"Figma Plugin API; geometry snapshot, not raw layer export","fields":["id","parent","type","title","x","y","width","height","visible"],"rows":[["108922:390940","108730:195846","FRAME","任务概览",-13733,4667,402,962,true],["108922:390941","108922:390940","FRAME",".item/drawer/header",0,0,402,56,true],["108922:390942","108922:390941","FRAME","Frame 2116766541",16,17,180,22,true],["108922:390943","108922:390942","TEXT","概览",0,0,28,22,true],["108922:390944","108922:390942","TEXT","数据规则",48,0,56,22,true],["108922:390945","108922:390942","TEXT","场景编排",124,0,56,22,true],["108922:390946","108922:390942","TEXT","默认选项",152,0,56,22,false],["108922:390947","108922:390941","INSTANCE","item/closeBtn",362,16,24,24,true],["I108922:390947;42005:300068","108922:390947","INSTANCE","状态=normal 默认",2.4000000953674316,2.4000000953674316,19.200000762939453,19.200000762939453,true],["I108922:390947;42005:300068;22887:92731","I108922:390947;42005:300068","VECTOR","Vector (Stroke)",4.880566596984863,4.880566596984863,9.43934440612793,9.43934440612793,true],["I108922:390947;42005:300068;22887:92732","I108922:390947;42005:300068","VECTOR","Vector (Stroke)",4.880566596984863,4.880566596984863,9.439148902893066,9.439148902893066,true],["108922:390948","108922:390941","RECTANGLE","Rectangle 34624386",82,54,20,2,true],["108922:390949","108922:390940","FRAME","Frame 2116766140",0,76,402,898,true],["108922:390950","108922:390949","FRAME","Frame 2116765911",20,0,362,898,true],["108922:390951","108922:390950","FRAME","Frame 2116766589",0,0,362,584,true],["108922:390952","108922:390951","TEXT","基本信息",0,0,362,22,true],["108922:390953","108922:390951","FRAME","Frame 2116766703",0,38,362,546,true],["108922:390954","108922:390953","FRAME","Frame 2116765925",0,0,173,44,true],["108922:390955","108922:390954","TEXT","Text",0,0,70,22,true],["108922:390956","108922:390954","TEXT","Text",0,22,173,22,true],["108922:390957","108922:390953","FRAME","Frame 2116765938",189,0,173,44,true],["108922:390958","108922:390957","TEXT","Text",0,0,70,22,true],["108922:390959","108922:390957","TEXT","Text",0,22,173,22,true],["108922:390960","108922:390953","FRAME","Frame 2116765939",0,60,173,44,true],["108922:390961","108922:390960","TEXT","Text",0,0,70,22,true],["108922:390962","108922:390960","TEXT","Text",0,22,173,22,true],["108922:390963","108922:390953","FRAME","Frame 2116765940",189,60,173,44,true],["108922:390964","108922:390963","TEXT","Text",0,0,70,22,true],["108922:390965","108922:390963","TEXT","Text",0,22,173,22,true],["108922:390966","108922:390953","FRAME","Frame 2116765941",0,120,173,44,true],["108922:390967","108922:390966","TEXT","Text",0,0,84,22,true],["108922:390968","108922:390966","TEXT","Text",0,22,173,22,true],["108922:390969","108922:390953","FRAME","Frame 2116765942",189,120,173,44,true],["108922:390970","108922:390969","TEXT","Text",0,0,70,22,true],["108922:390971","108922:390969","TEXT","Text",0,22,173,22,true],["108922:390972","108922:390953","FRAME","Frame 2116765943",0,180,173,44,true],["108922:390973","108922:390972","TEXT","Text",0,0,98,22,true],["108922:390974","108922:390972","TEXT","Text",0,22,173,22,true],["108922:390975","108922:390953","FRAME","Frame 2116765910",189,180,173,44,true],["108922:390976","108922:390975","TEXT","Text",0,0,70,22,true],["108922:390977","108922:390975","TEXT","Text",0,22,173,22,true],["108922:390978","108922:390953","FRAME","Frame 2116765935",0,240,173,42,true],["108922:390979","108922:390978","TEXT","Text",0,0,98,22,true],["108922:390980","108922:390978","FRAME","Frame 2116766021",0,22,108,20,true],["108922:390981","108922:390980","INSTANCE","Tag 标签",0,0,56,20,true],["I108922:390981;83923:177514","108922:390981","TEXT","label",4,0,48,20,true],["108922:390982","108922:390980","INSTANCE","Tag 标签",64,0,44,20,true],["I108922:390982;83923:177514","108922:390982","TEXT","label",4,0,36,20,true],["108922:390983","108922:390953","FRAME","Frame 2116765912",189,240,173,44,true],["108922:390984","108922:390983","TEXT","Text",0,0,56,22,true],["108922:390985","108922:390983","TEXT","Text",0,22,173,22,true],["108922:390986","108922:390953","FRAME","Frame 2116765924",0,300,173,44,true],["108922:390987","108922:390986","TEXT","Text",0,0,84,22,true],["108922:390988","108922:390986","TEXT","Text",0,22,83,22,true],["108922:390989","108922:390953","FRAME","Frame 2116765927",189,300,173,44,true],["108922:390990","108922:390989","TEXT","Text",0,0,56,22,true],["108922:390991","108922:390989","TEXT","Text",0,22,173,22,true],["108922:390992","108922:390953","FRAME","Frame 2116765945",0,360,173,44,true],["108922:390993","108922:390992","TEXT","Text",0,0,70,22,true],["108922:390994","108922:390992","TEXT","Text",0,22,173,22,true],["108922:390995","108922:390953","FRAME","Frame 2116765946",189,360,173,44,true],["108922:390996","108922:390995","TEXT","Text",0,0,98,22,true],["108922:390997","108922:390995","TEXT","Text",0,22,173,22,true],["108922:390998","108922:390953","FRAME","Frame 2116765937",0,420,362,44,true],["108922:390999","108922:390998","TEXT","Text",0,0,70,22,true],["108922:391000","108922:390998","TEXT","Text",0,22,280,22,true],["108922:391001","108922:390953","FRAME","Frame 2116766792",0,480,362,66,true],["108922:391002","108922:391001","FRAME","Frame 2116766979",16,16,330,34,true],["108922:391003","108922:391002","FRAME","Frame 2116766982",0,0,330,22,true],["108922:391004","108922:391003","TEXT","text",0,0,91,22,true],["108922:391005","108922:391003","TEXT","text",260,0,70,20,true],["108922:391006","108922:391002","FRAME","Frame 2116766078",0,30,330,4,true],["108922:391007","108922:391006","RECTANGLE","Rectangle 34624332",0,0,200,4,true],["108922:391008","108922:391006","RECTANGLE","Rectangle 34624334",36,0,55,4,false],["108922:391009","108922:391006","RECTANGLE","Rectangle 34624335",92,0,26,4,false],["108922:391010","108922:391006","RECTANGLE","Rectangle 34624333",201,0,129,4,true],["108922:391011","108922:390950","VECTOR","Vector 5660",0,604,362,0,true],["108922:391012","108922:390950","FRAME","Frame 2116766590",0,624,362,254,true],["108922:391013","108922:391012","TEXT","关联同一数据需求的任务",0,0,362,22,true],["108922:391014","108922:391012","FRAME","Frame 2116766619",362,38,362,100,true],["108922:391015","108922:391014","VECTOR","Rectangle 46232371",27,2,101.40625,70.666015625,false],["108922:391016","108922:391014","VECTOR","Rectangle 34624336",124,0,176,111.224609375,false],["108922:391017","108922:391014","VECTOR","Rectangle 34624337",166,0,176,111.224609375,false],["108922:391018","108922:391014","FRAME","Frame 2116766699",346,12,330,72,true],["108922:391019","108922:391018","FRAME","Frame 2116766717",0,0,330,72,true],["108922:391020","108922:391019","FRAME","Frame 2116766718",0,0,330,24,true],["108922:391021","108922:391020","FRAME","Frame 2116766686",0,2,20,20,true],["108922:391022","108922:391021","FRAME","项目配置模板 1",1.1111111640930176,-1.1113145351409912,22.22222137451172,22.22222137451172,true],["108922:391023","108922:391022","RECTANGLE","Rectangle 46232464",1.1108940839767456,3.333550453186035,11.11111068725586,11.11111068725586,true],["108922:391024","108922:391022","RECTANGLE","Rectangle 46232462",3.333116292953491,5.55577278137207,13.333333015441895,13.333333015441895,true],["108922:391025","108922:391022","RECTANGLE","Rectangle 46232440",5.555338382720947,8.889105796813965,6.666666507720947,1.1111111640930176,true],["108922:391026","108922:391022","RECTANGLE","Rectangle 46232463",5.555338382720947,12.22243881225586,6.666666507720947,1.1111111640930176,true],["108922:391027","108922:391020","FRAME","Frame 2116767092",24,0,226,24,true],["108922:391028","108922:391027","TEXT","MIN-1120-009",0,0,106,24,true],["108922:391029","108922:391027","TEXT","送标数据集",114,2,60,20,true],["108922:391030","108922:391027","INSTANCE","Tag 标签",182,2,44,20,true],["I108922:391030;83923:177762","108922:391030","TEXT","label",4,0,36,20,true],["108922:391031","108922:391020","INSTANCE","Tag 标签",196,2,44,20,false],["108922:391032","108922:391020","FRAME","Frame",340,1,22,22,false],["108922:391033","108922:391032","VECTOR","Vector",4.125,9.625,2.75,2.75,true],["108922:391034","108922:391032","VECTOR","Vector",9.625,9.625,2.75,2.75,true],["108922:391035","108922:391032","VECTOR","Vector",15.125,9.625,2.75,2.75,true],["108922:391036","108922:391019","FRAME","Frame 2116766724",0,28,330,20,true],["108922:391037","108922:391036","TEXT","采集需求：停车场多类型车位采集",0,0,180,20,true],["108922:391038","108922:391019","FRAME","Frame 1",0,52,140,20,true],["108922:391039","108922:391038","INSTANCE","Tag 标签",0,0,32,20,true],["I108922:391039;83923:177083","108922:391039","TEXT","label",4,0,24,20,true],["108922:391040","108922:391038","INSTANCE","Tag 标签",36,0,56,20,true],["I108922:391040;83923:177083","108922:391040","TEXT","label",4,0,48,20,true],["108922:391041","108922:391038","INSTANCE","Tag 标签",96,0,44,20,true],["I108922:391041;83923:177083","108922:391041","TEXT","label",4,0,36,20,true],["108922:391042","108922:391012","FRAME","Frame 2116766620",362,154,362,100,true],["108922:391043","108922:391042","VECTOR","Rectangle 46232371",27,2,101.40625,70.666015625,false],["108922:391044","108922:391042","VECTOR","Rectangle 34624336",124,0,176,111.224609375,false],["108922:391045","108922:391042","VECTOR","Rectangle 34624337",166,0,176,111.224609375,false],["108922:391046","108922:391042","FRAME","Frame 2116766699",346,12,330,72,true],["108922:391047","108922:391046","FRAME","Frame 2116766717",0,0,330,72,true],["108922:391048","108922:391047","FRAME","Frame 2116766718",0,0,330,24,true],["108922:391049","108922:391048","FRAME","Frame 2116766686",0,2,20,20,true],["108922:391050","108922:391049","FRAME","项目配置模板 1",1.1111111640930176,-1.1113145351409912,22.22222137451172,22.22222137451172,true],["108922:391051","108922:391050","RECTANGLE","Rectangle 46232464",1.1108940839767456,3.333550453186035,11.11111068725586,11.11111068725586,true],["108922:391052","108922:391050","RECTANGLE","Rectangle 46232462",3.333116292953491,5.55577278137207,13.333333015441895,13.333333015441895,true],["108922:391053","108922:391050","RECTANGLE","Rectangle 46232440",5.555338382720947,8.889105796813965,6.666666507720947,1.1111111640930176,true],["108922:391054","108922:391050","RECTANGLE","Rectangle 46232463",5.555338382720947,12.22243881225586,6.666666507720947,1.1111111640930176,true],["108922:391055","108922:391048","FRAME","Frame 2116767092",24,0,226,24,true],["108922:391056","108922:391055","TEXT","MIN-1120-009",0,0,106,24,true],["108922:391057","108922:391055","TEXT","送标数据集",114,2,60,20,true],["108922:391058","108922:391055","INSTANCE","Tag 标签",182,2,44,20,true],["I108922:391058;83923:177762","108922:391058","TEXT","label",4,0,36,20,true],["108922:391059","108922:391048","INSTANCE","Tag 标签",196,2,44,20,false],["108922:391060","108922:391048","FRAME","Frame",340,1,22,22,false],["108922:391061","108922:391060","VECTOR","Vector",4.125,9.625,2.75,2.75,true],["108922:391062","108922:391060","VECTOR","Vector",9.625,9.625,2.75,2.75,true],["108922:391063","108922:391060","VECTOR","Vector",15.125,9.625,2.75,2.75,true],["108922:391064","108922:391047","FRAME","Frame 2116766724",0,28,330,20,true],["108922:391065","108922:391064","TEXT","采集需求：停车场多类型车位采集",0,0,180,20,true],["108922:391066","108922:391047","FRAME","Frame 1",0,52,140,20,true],["108922:391067","108922:391066","INSTANCE","Tag 标签",0,0,32,20,true],["I108922:391067;83923:177083","108922:391067","TEXT","label",4,0,24,20,true],["108922:391068","108922:391066","INSTANCE","Tag 标签",36,0,56,20,true],["I108922:391068;83923:177083","108922:391068","TEXT","label",4,0,48,20,true],["108922:391069","108922:391066","INSTANCE","Tag 标签",96,0,44,20,true],["I108922:391069;83923:177083","108922:391069","TEXT","label",4,0,36,20,true],["108870:124080","0:0","PAGE","番外设计-卡包",null,null,null,null,true],["108883:210689","108870:124080","RECTANGLE","image 19",6113,-654,2048,1024,true],["108883:210686","108870:124080","RECTANGLE","image 18",8161,-654,2048,1024,true],["108873:210661","108870:124080","TEXT","卡通-应龙/乘黄",6113,-840,676,100,true],["108873:210674","108870:124080","TEXT","撞色-复古",6113,553,438,100,true],["108928:32","108870:124080","TEXT","漫威限定",6113,2461,400,100,true],["108889:210701","108870:124080","TEXT","撞色-博世官方色(低饱和度)",8355,553,1213,100,true],["108873:210678","108870:124080","TEXT","圣诞限定",10667,553,400,100,true],["108928:5","108870:124080","TEXT","技术限定-Git Diff",11525,553,778,100,true],["108873:210666","108870:124080","TEXT","山海/狐耳/龙鳞/青山",10597,-843,917,100,true],["108873:210664","108870:124080","RECTANGLE","image 12",10597,-654,1023,1024,true],["108887:210696","108870:124080","RECTANGLE","image 22",6113,739,2048,1365,true],["108889:210699","108870:124080","RECTANGLE","image 23",8355,739,2048,1365,true],["108900:213261","108870:124080","RECTANGLE","image 24",11614,-654,683,1024,true],["108928:20","108870:124080","RECTANGLE","image 34",12297,-654,683,1024,true],["108928:17","108870:124080","RECTANGLE","image 33",12980,-654,683,1024,true],["108920:213279","108870:124080","RECTANGLE","image 29",10667,739,640,683,true],["108920:213286","108870:124080","RECTANGLE","image 30",10667,1422,640,682,true],["108928:3","108870:124080","RECTANGLE","image 31",11525,739,1544,1029,true],["108928:7","108870:124080","RECTANGLE","image 32",13663,739,2047,1364,false],["108928:27","108870:124080","RECTANGLE","image 35",6113,2670,1536,1024,true],["108928:30","108870:124080","RECTANGLE","image 36",7760,2782,579,912,true]],"rename":{"108840:373693":"数据挖掘"},"absent":["108840:372060","108841:377364","108844:378512","108873:210662","108873:210680","108886:210693"]}
+{
+  "date": "2026-12-12",
+  "path": "knowledge/delta.json.gz",
+  "omitted": [
+    "annotations",
+    "derivedTextData",
+    "editInfo",
+    "handoffStatusMap",
+    "pluginData",
+    "pluginRelaunchData",
+    "thumbHash",
+    "userID",
+    "userId"
+  ],
+  "sources": {
+    "components": {
+      "baseline": {
+        "canvasSHA256": "4ef29a9a1a2327da1c9a47e02cba2b319bdd6cfc5923b552d2f176533aa9dc40",
+        "originSha256": "ef10eef7234b35b205d49b8517c758cf945e1c14617ca43acd76a163014314c1",
+        "records": 154584,
+        "canvases": 78,
+        "images": 505,
+        "blobs": 19505
+      },
+      "current": {
+        "canvasSHA256": "869ff6bca04bb110ab3c08ad3af634537713d2c657c16295fa7223a4a5395417",
+        "originSha256": "ef10eef7234b35b205d49b8517c758cf945e1c14617ca43acd76a163014314c1",
+        "records": 154584,
+        "canvases": 78,
+        "images": 505,
+        "blobs": 19505
+      },
+      "nodes": {
+        "added": 0,
+        "missing": 0,
+        "changed": 1,
+        "identical": 154583,
+        "fields": {
+          "fillPaints": 1
+        }
+      },
+      "images": {
+        "added": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "blobs": {
+        "added": 0,
+        "missing": 0
+      },
+      "previousTitles": {},
+      "redacted": {},
+      "fieldsChanged": {
+        "31720:125403": [
+          "fillPaints"
+        ]
+      },
+      "sourceName": "应龙组件_终极形态",
+      "assets": {},
+      "historicalOnly": [],
+      "archiveBytes": 65682892,
+      "archiveSha256": "8d22b0ef8bc8d686159f7058545e0c41cd692e945e2060dd2b637a0e259d7079",
+      "verifiedImages": 505
+    },
+    "drafts": {
+      "baseline": {
+        "canvasSHA256": "83067aaa2141dcc3cc1fe63babb3f145fc005e31ef18cc3448c5c906835017f8",
+        "originSha256": "c7f2e6023b81da63d228c33ce383af96d94ba4763e87922cc2f708b2520fa3b9",
+        "records": 371993,
+        "canvases": 14,
+        "images": 919,
+        "blobs": 46704
+      },
+      "current": {
+        "canvasSHA256": "c33d54781d46f6c99d1c81d13d844d748e4a2b43a328a63e8b72c28db031389b",
+        "originSha256": "c7f2e6023b81da63d228c33ce383af96d94ba4763e87922cc2f708b2520fa3b9",
+        "records": 369892,
+        "canvases": 14,
+        "images": 927,
+        "blobs": 46795
+      },
+      "nodes": {
+        "added": 1088,
+        "missing": 3189,
+        "changed": 308,
+        "identical": 368496,
+        "fields": {
+          "editInfo": 193,
+          "visible": 10,
+          "derivedSymbolData": 30,
+          "fillPaints": 13,
+          "stackSpacing": 4,
+          "styleIdForStrokeFill": 20,
+          "size": 87,
+          "transform": 71,
+          "derivedTextData": 44,
+          "name": 19,
+          "textData": 38,
+          "fillGeometry": 16,
+          "strokeGeometry": 15,
+          "guides": 1,
+          "styleIdForFill": 11,
+          "strokePaints": 12,
+          "parentIndex": 6,
+          "sharedSymbolVersion": 2,
+          "userFacingVersion": 2,
+          "symbolData": 19,
+          "textAutoResize": 6,
+          "textDecoration": 1,
+          "stackChildAlignSelf": 2,
+          "stackPrimaryAlignItems": 1,
+          "stackChildPrimaryGrow": 2,
+          "stackPrimarySizing": 2,
+          "animationPresets": 1,
+          "parameterConsumptionMap": 1,
+          "componentPropAssignments": 2,
+          "frameMaskDisabled": 1,
+          "stackMode": 1,
+          "borderBottomWeight": 1,
+          "borderLeftWeight": 1,
+          "borderRightWeight": 1,
+          "borderTopWeight": 1,
+          "horizontalConstraint": 1,
+          "rectangleCornerRadiiIndependent": 1
+        }
+      },
+      "images": {
+        "added": 16,
+        "missing": 8,
+        "changed": 0
+      },
+      "blobs": {
+        "added": 105,
+        "missing": 14
+      },
+      "previousTitles": {
+        "108564:347310": "POI 1",
+        "108892:211379": "POI 2",
+        "108892:211397": "POI 2",
+        "108892:211410": "POI 2",
+        "108892:211424": "POI 2",
+        "108892:211454": "POI 2",
+        "108892:211569": "POI 2",
+        "108892:211581": "POI 2",
+        "108892:211593": "POI 2",
+        "108892:211605": "POI 2",
+        "108892:211617": "POI 2",
+        "108892:211630": "POI 1",
+        "108840:373693": "进度详情",
+        "108841:375749": "需求进度",
+        "108847:53088": "全链路统计",
+        "108870:124080": "卡包",
+        "108873:210661": "应龙",
+        "108873:210666": "山海/龙纹",
+        "108873:210678": "圣诞款"
+      },
+      "redacted": {
+        "108841:375719": [
+          "characters"
+        ],
+        "108841:375722": [
+          "characters"
+        ],
+        "108841:375731": [
+          "characters"
+        ],
+        "108841:375734": [
+          "characters"
+        ],
+        "108922:390410": [
+          "characters",
+          "name"
+        ],
+        "108922:390834": [
+          "characters",
+          "name"
+        ],
+        "108922:390956": [
+          "characters"
+        ],
+        "108922:390977": [
+          "characters"
+        ],
+        "108922:390988": [
+          "characters"
+        ],
+        "108922:390991": [
+          "characters"
+        ],
+        "108922:391028": [
+          "characters",
+          "name"
+        ],
+        "108922:391056": [
+          "characters",
+          "name"
+        ]
+      },
+      "fieldsChanged": {
+        "2028:5": [
+          "editInfo"
+        ],
+        "2102:2799": [
+          "editInfo",
+          "visible"
+        ],
+        "101154:141294": [
+          "derivedSymbolData"
+        ],
+        "101286:60673": [
+          "editInfo"
+        ],
+        "101789:79875": [
+          "editInfo"
+        ],
+        "103642:172665": [
+          "editInfo"
+        ],
+        "104452:136773": [
+          "fillPaints"
+        ],
+        "105664:213671": [
+          "editInfo"
+        ],
+        "105664:213727": [
+          "editInfo"
+        ],
+        "105664:213771": [
+          "editInfo",
+          "stackSpacing"
+        ],
+        "105664:213818": [
+          "editInfo"
+        ],
+        "105664:213874": [
+          "editInfo"
+        ],
+        "108564:246520": [
+          "editInfo"
+        ],
+        "108564:246522": [
+          "editInfo",
+          "styleIdForStrokeFill"
+        ],
+        "108564:246523": [
+          "editInfo",
+          "styleIdForStrokeFill"
+        ],
+        "108564:246524": [
+          "editInfo",
+          "styleIdForStrokeFill"
+        ],
+        "108564:246525": [
+          "editInfo",
+          "styleIdForStrokeFill"
+        ],
+        "108564:347279": [
+          "editInfo"
+        ],
+        "108564:347289": [
+          "editInfo"
+        ],
+        "108564:347290": [
+          "editInfo",
+          "size"
+        ],
+        "108564:347307": [
+          "editInfo",
+          "transform"
+        ],
+        "108564:347308": [
+          "editInfo"
+        ],
+        "108564:347309": [
+          "editInfo"
+        ],
+        "108564:347310": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108564:347325": [
+          "editInfo"
+        ],
+        "108564:347326": [
+          "editInfo"
+        ],
+        "108564:347334": [
+          "editInfo",
+          "stackSpacing"
+        ],
+        "108564:347335": [
+          "size"
+        ],
+        "108564:347339": [
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108564:347340": [
+          "derivedTextData",
+          "size"
+        ],
+        "108564:347341": [
+          "transform"
+        ],
+        "108564:347342": [
+          "size",
+          "transform"
+        ],
+        "108564:347346": [
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108564:347347": [
+          "derivedTextData",
+          "size"
+        ],
+        "108564:347348": [
+          "transform"
+        ],
+        "108564:351817": [
+          "editInfo"
+        ],
+        "108564:351836": [
+          "editInfo"
+        ],
+        "108564:351897": [
+          "editInfo"
+        ],
+        "108564:351898": [
+          "editInfo"
+        ],
+        "108564:354333": [
+          "editInfo"
+        ],
+        "108564:354389": [
+          "editInfo"
+        ],
+        "108564:354417": [
+          "editInfo"
+        ],
+        "108564:354418": [
+          "editInfo",
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108564:354419": [
+          "editInfo",
+          "size"
+        ],
+        "108564:354420": [
+          "editInfo",
+          "size"
+        ],
+        "108564:354421": [
+          "transform"
+        ],
+        "108564:355017": [
+          "editInfo",
+          "guides"
+        ],
+        "108564:355073": [
+          "editInfo"
+        ],
+        "108564:355883": [
+          "editInfo"
+        ],
+        "108564:355884": [
+          "editInfo",
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108564:355885": [
+          "editInfo",
+          "size"
+        ],
+        "108564:355886": [
+          "editInfo",
+          "size"
+        ],
+        "108564:355887": [
+          "transform"
+        ],
+        "108564:355893": [
+          "editInfo",
+          "size",
+          "transform"
+        ],
+        "108564:355894": [
+          "editInfo",
+          "size"
+        ],
+        "108564:355911": [
+          "editInfo",
+          "transform"
+        ],
+        "108564:355912": [
+          "editInfo"
+        ],
+        "108564:355919": [
+          "editInfo"
+        ],
+        "108564:355928": [
+          "styleIdForFill"
+        ],
+        "108564:355929": [
+          "editInfo"
+        ],
+        "108564:355930": [
+          "editInfo"
+        ],
+        "108564:355938": [
+          "editInfo",
+          "stackSpacing"
+        ],
+        "108564:355939": [
+          "size"
+        ],
+        "108564:355943": [
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108564:355944": [
+          "derivedTextData",
+          "size"
+        ],
+        "108564:355945": [
+          "transform"
+        ],
+        "108564:355946": [
+          "size",
+          "transform"
+        ],
+        "108564:355950": [
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108564:355951": [
+          "derivedTextData",
+          "size"
+        ],
+        "108564:355952": [
+          "transform"
+        ],
+        "108564:355979": [
+          "transform"
+        ],
+        "108564:356112": [
+          "editInfo"
+        ],
+        "108564:356113": [
+          "editInfo",
+          "fillPaints",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108564:356114": [
+          "editInfo",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108564:356115": [
+          "editInfo",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108564:356116": [
+          "editInfo",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108564:356117": [
+          "editInfo",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108564:356118": [
+          "editInfo"
+        ],
+        "108564:356119": [
+          "editInfo",
+          "fillPaints",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108564:356120": [
+          "editInfo",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108564:356121": [
+          "editInfo",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108564:356122": [
+          "editInfo",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108564:356123": [
+          "editInfo",
+          "strokePaints",
+          "styleIdForStrokeFill"
+        ],
+        "108610:365202": [
+          "editInfo"
+        ],
+        "108610:365206": [
+          "transform"
+        ],
+        "108610:365209": [
+          "parentIndex",
+          "transform"
+        ],
+        "108620:365538": [
+          "editInfo"
+        ],
+        "108620:365540": [
+          "editInfo",
+          "styleIdForStrokeFill"
+        ],
+        "108620:365541": [
+          "editInfo",
+          "styleIdForStrokeFill"
+        ],
+        "108620:365542": [
+          "editInfo",
+          "styleIdForStrokeFill"
+        ],
+        "108620:365543": [
+          "editInfo",
+          "styleIdForStrokeFill"
+        ],
+        "108627:61989": [
+          "editInfo",
+          "visible"
+        ],
+        "108627:62006": [
+          "editInfo",
+          "visible"
+        ],
+        "108627:62014": [
+          "editInfo",
+          "visible"
+        ],
+        "108627:62022": [
+          "editInfo",
+          "visible"
+        ],
+        "108627:62034": [
+          "editInfo",
+          "fillGeometry",
+          "size",
+          "strokeGeometry",
+          "transform"
+        ],
+        "108627:62035": [
+          "editInfo",
+          "size"
+        ],
+        "108627:62036": [
+          "editInfo",
+          "size"
+        ],
+        "108627:62044": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108730:195846": [
+          "editInfo"
+        ],
+        "108732:251141": [
+          "editInfo"
+        ],
+        "108732:251160": [
+          "editInfo"
+        ],
+        "108732:251225": [
+          "editInfo"
+        ],
+        "108743:287970": [
+          "editInfo"
+        ],
+        "108750:292893": [
+          "editInfo"
+        ],
+        "108750:292904": [
+          "editInfo"
+        ],
+        "108750:292905": [
+          "transform"
+        ],
+        "108750:292910": [
+          "transform"
+        ],
+        "108750:292915": [
+          "transform"
+        ],
+        "108751:293414": [
+          "editInfo"
+        ],
+        "108751:293959": [
+          "editInfo",
+          "sharedSymbolVersion",
+          "userFacingVersion"
+        ],
+        "108751:293960": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294014": [
+          "derivedSymbolData"
+        ],
+        "108751:294054": [
+          "derivedSymbolData"
+        ],
+        "108751:294134": [
+          "derivedSymbolData"
+        ],
+        "108751:294174": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294214": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294268": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294322": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294513": [
+          "derivedSymbolData"
+        ],
+        "108751:294623": [
+          "editInfo",
+          "sharedSymbolVersion",
+          "userFacingVersion"
+        ],
+        "108751:294624": [
+          "derivedSymbolData"
+        ],
+        "108751:294692": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294746": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294800": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294840": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294880": [
+          "derivedSymbolData",
+          "editInfo",
+          "symbolData"
+        ],
+        "108751:294920": [
+          "derivedSymbolData"
+        ],
+        "108751:294974": [
+          "derivedSymbolData"
+        ],
+        "108751:295014": [
+          "derivedSymbolData"
+        ],
+        "108751:295054": [
+          "derivedSymbolData"
+        ],
+        "108753:295242": [
+          "editInfo",
+          "size"
+        ],
+        "108753:295248": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108753:295261": [
+          "editInfo"
+        ],
+        "108753:295262": [
+          "transform"
+        ],
+        "108753:295267": [
+          "transform"
+        ],
+        "108753:295272": [
+          "transform"
+        ],
+        "108753:295290": [
+          "editInfo",
+          "size"
+        ],
+        "108753:295296": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108822:270156": [
+          "editInfo"
+        ],
+        "108822:270161": [
+          "editInfo"
+        ],
+        "108822:270178": [
+          "editInfo"
+        ],
+        "108822:270179": [
+          "editInfo",
+          "size"
+        ],
+        "108822:270185": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108822:270186": [
+          "transform"
+        ],
+        "108822:270191": [
+          "transform"
+        ],
+        "108822:270196": [
+          "transform"
+        ],
+        "108822:270215": [
+          "editInfo"
+        ],
+        "108822:270220": [
+          "editInfo"
+        ],
+        "108822:270237": [
+          "editInfo"
+        ],
+        "108822:270238": [
+          "editInfo",
+          "size"
+        ],
+        "108822:270244": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108822:270245": [
+          "transform"
+        ],
+        "108822:270250": [
+          "transform"
+        ],
+        "108822:270255": [
+          "transform"
+        ],
+        "108822:270278": [
+          "editInfo"
+        ],
+        "108822:270283": [
+          "editInfo"
+        ],
+        "108822:270300": [
+          "editInfo"
+        ],
+        "108822:270301": [
+          "editInfo",
+          "size"
+        ],
+        "108822:270307": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108822:270308": [
+          "transform"
+        ],
+        "108822:270313": [
+          "transform"
+        ],
+        "108822:270318": [
+          "transform"
+        ],
+        "108840:373693": [
+          "editInfo",
+          "name",
+          "parentIndex",
+          "transform"
+        ],
+        "108840:373731": [
+          "editInfo"
+        ],
+        "108840:374037": [
+          "transform"
+        ],
+        "108840:374795": [
+          "editInfo"
+        ],
+        "108841:375692": [
+          "editInfo"
+        ],
+        "108841:375700": [
+          "editInfo",
+          "fillGeometry",
+          "size"
+        ],
+        "108841:375701": [
+          "editInfo",
+          "size"
+        ],
+        "108841:375702": [
+          "editInfo",
+          "size"
+        ],
+        "108841:375704": [
+          "editInfo",
+          "size"
+        ],
+        "108841:375717": [
+          "editInfo",
+          "transform"
+        ],
+        "108841:375718": [
+          "derivedTextData",
+          "textAutoResize",
+          "textData"
+        ],
+        "108841:375719": [
+          "derivedTextData",
+          "textData"
+        ],
+        "108841:375720": [
+          "editInfo",
+          "transform"
+        ],
+        "108841:375721": [
+          "derivedTextData",
+          "textAutoResize",
+          "textData"
+        ],
+        "108841:375722": [
+          "derivedTextData",
+          "textData"
+        ],
+        "108841:375723": [
+          "editInfo",
+          "size",
+          "transform"
+        ],
+        "108841:375724": [
+          "derivedTextData",
+          "size",
+          "textAutoResize",
+          "textData"
+        ],
+        "108841:375726": [
+          "editInfo",
+          "transform"
+        ],
+        "108841:375727": [
+          "derivedTextData",
+          "size",
+          "textAutoResize",
+          "textData"
+        ],
+        "108841:375728": [
+          "derivedTextData",
+          "fillPaints",
+          "styleIdForFill",
+          "textData",
+          "textDecoration"
+        ],
+        "108841:375729": [
+          "editInfo",
+          "transform"
+        ],
+        "108841:375730": [
+          "derivedTextData",
+          "size",
+          "textAutoResize",
+          "textData"
+        ],
+        "108841:375731": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108841:375732": [
+          "editInfo",
+          "transform"
+        ],
+        "108841:375733": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108841:375734": [
+          "derivedTextData",
+          "textData"
+        ],
+        "108841:375744": [
+          "editInfo",
+          "transform"
+        ],
+        "108841:375746": [
+          "derivedTextData",
+          "size",
+          "stackChildAlignSelf",
+          "textAutoResize",
+          "textData"
+        ],
+        "108841:375747": [
+          "transform"
+        ],
+        "108841:375748": [
+          "editInfo",
+          "size",
+          "transform"
+        ],
+        "108841:375749": [
+          "derivedTextData",
+          "name",
+          "textData"
+        ],
+        "108841:375811": [
+          "transform"
+        ],
+        "108845:52629": [
+          "transform"
+        ],
+        "108845:52778": [
+          "transform"
+        ],
+        "108847:53087": [
+          "editInfo"
+        ],
+        "108847:53088": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108847:53096": [
+          "editInfo",
+          "size"
+        ],
+        "108847:53299": [
+          "editInfo",
+          "stackPrimaryAlignItems"
+        ],
+        "108847:53308": [
+          "editInfo",
+          "size",
+          "stackChildPrimaryGrow",
+          "stackPrimarySizing"
+        ],
+        "108847:53643": [
+          "editInfo",
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108870:124080": [
+          "editInfo",
+          "name"
+        ],
+        "108873:210661": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108873:210666": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108873:210678": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108883:210686": [
+          "transform"
+        ],
+        "108888:290586": [
+          "editInfo",
+          "parentIndex"
+        ],
+        "108888:290587": [
+          "editInfo"
+        ],
+        "108888:290588": [
+          "editInfo"
+        ],
+        "108888:290589": [
+          "editInfo"
+        ],
+        "108888:290640": [
+          "animationPresets",
+          "editInfo",
+          "parameterConsumptionMap"
+        ],
+        "108888:290681": [
+          "parentIndex"
+        ],
+        "108888:290692": [
+          "parentIndex"
+        ],
+        "108888:290693": [
+          "parentIndex"
+        ],
+        "108892:211171": [
+          "editInfo",
+          "size",
+          "transform"
+        ],
+        "108892:211183": [
+          "componentPropAssignments",
+          "derivedSymbolData",
+          "editInfo",
+          "fillGeometry",
+          "size",
+          "symbolData"
+        ],
+        "108892:211378": [
+          "editInfo"
+        ],
+        "108892:211379": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211388": [
+          "transform"
+        ],
+        "108892:211391": [
+          "editInfo"
+        ],
+        "108892:211395": [
+          "editInfo"
+        ],
+        "108892:211396": [
+          "editInfo"
+        ],
+        "108892:211397": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211398": [
+          "transform"
+        ],
+        "108892:211408": [
+          "editInfo"
+        ],
+        "108892:211409": [
+          "editInfo"
+        ],
+        "108892:211410": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211411": [
+          "transform"
+        ],
+        "108892:211421": [
+          "editInfo",
+          "transform"
+        ],
+        "108892:211422": [
+          "editInfo"
+        ],
+        "108892:211423": [
+          "editInfo"
+        ],
+        "108892:211424": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211448": [
+          "transform"
+        ],
+        "108892:211452": [
+          "editInfo"
+        ],
+        "108892:211453": [
+          "editInfo"
+        ],
+        "108892:211454": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211455": [
+          "transform"
+        ],
+        "108892:211466": [
+          "editInfo"
+        ],
+        "108892:211522": [
+          "editInfo"
+        ],
+        "108892:211523": [
+          "editInfo"
+        ],
+        "108892:211526": [
+          "editInfo",
+          "visible"
+        ],
+        "108892:211533": [
+          "editInfo",
+          "fillGeometry",
+          "size",
+          "strokeGeometry",
+          "transform"
+        ],
+        "108892:211534": [
+          "editInfo",
+          "size"
+        ],
+        "108892:211535": [
+          "editInfo",
+          "size"
+        ],
+        "108892:211543": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108892:211544": [
+          "editInfo",
+          "size",
+          "transform"
+        ],
+        "108892:211545": [
+          "editInfo",
+          "visible"
+        ],
+        "108892:211546": [
+          "derivedSymbolData",
+          "editInfo",
+          "transform",
+          "visible"
+        ],
+        "108892:211547": [
+          "componentPropAssignments",
+          "derivedSymbolData",
+          "editInfo",
+          "fillGeometry",
+          "size",
+          "symbolData",
+          "transform"
+        ],
+        "108892:211548": [
+          "editInfo"
+        ],
+        "108892:211564": [
+          "editInfo"
+        ],
+        "108892:211565": [
+          "editInfo",
+          "size"
+        ],
+        "108892:211566": [
+          "editInfo",
+          "transform"
+        ],
+        "108892:211567": [
+          "editInfo"
+        ],
+        "108892:211568": [
+          "editInfo"
+        ],
+        "108892:211569": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211570": [
+          "transform"
+        ],
+        "108892:211579": [
+          "editInfo",
+          "fillPaints",
+          "strokeGeometry",
+          "strokePaints",
+          "styleIdForFill",
+          "styleIdForStrokeFill"
+        ],
+        "108892:211580": [
+          "editInfo"
+        ],
+        "108892:211581": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211582": [
+          "transform"
+        ],
+        "108892:211591": [
+          "editInfo"
+        ],
+        "108892:211592": [
+          "editInfo"
+        ],
+        "108892:211593": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211594": [
+          "transform"
+        ],
+        "108892:211603": [
+          "editInfo",
+          "fillPaints",
+          "strokeGeometry",
+          "strokePaints",
+          "styleIdForFill",
+          "styleIdForStrokeFill"
+        ],
+        "108892:211604": [
+          "editInfo"
+        ],
+        "108892:211605": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211606": [
+          "transform"
+        ],
+        "108892:211615": [
+          "editInfo"
+        ],
+        "108892:211616": [
+          "editInfo"
+        ],
+        "108892:211617": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211618": [
+          "transform"
+        ],
+        "108892:211627": [
+          "editInfo",
+          "size",
+          "transform"
+        ],
+        "108892:211628": [
+          "editInfo"
+        ],
+        "108892:211629": [
+          "editInfo"
+        ],
+        "108892:211630": [
+          "derivedTextData",
+          "name",
+          "size",
+          "textData"
+        ],
+        "108892:211645": [
+          "editInfo",
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108892:211646": [
+          "editInfo",
+          "size"
+        ],
+        "108892:211647": [
+          "editInfo"
+        ],
+        "108892:211648": [
+          "editInfo"
+        ],
+        "108892:211649": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108892:211650": [
+          "transform",
+          "visible"
+        ],
+        "108892:211651": [
+          "editInfo"
+        ],
+        "108892:211652": [
+          "derivedTextData",
+          "size",
+          "textData"
+        ],
+        "108892:211653": [
+          "editInfo",
+          "visible"
+        ],
+        "108892:211654": [
+          "editInfo",
+          "stackSpacing",
+          "transform"
+        ],
+        "108892:211655": [
+          "size"
+        ],
+        "108892:211659": [
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108892:211660": [
+          "derivedTextData",
+          "size"
+        ],
+        "108892:211661": [
+          "transform"
+        ],
+        "108892:211662": [
+          "size",
+          "transform"
+        ],
+        "108892:211666": [
+          "fillGeometry",
+          "size",
+          "strokeGeometry"
+        ],
+        "108892:211667": [
+          "derivedTextData",
+          "size"
+        ],
+        "108892:211668": [
+          "transform"
+        ],
+        "108892:211678": [
+          "transform"
+        ],
+        "108892:211687": [
+          "editInfo",
+          "transform"
+        ],
+        "108892:211688": [
+          "derivedSymbolData",
+          "editInfo",
+          "fillPaints",
+          "styleIdForFill",
+          "symbolData"
+        ],
+        "108892:211689": [
+          "derivedSymbolData",
+          "editInfo",
+          "fillPaints",
+          "styleIdForFill",
+          "symbolData"
+        ],
+        "108892:211690": [
+          "derivedSymbolData",
+          "editInfo",
+          "fillPaints",
+          "styleIdForFill",
+          "symbolData"
+        ],
+        "108892:211691": [
+          "derivedSymbolData",
+          "editInfo",
+          "fillPaints",
+          "styleIdForFill",
+          "symbolData"
+        ],
+        "108892:211692": [
+          "derivedSymbolData",
+          "editInfo",
+          "fillPaints",
+          "styleIdForFill",
+          "symbolData"
+        ],
+        "108892:211693": [
+          "derivedSymbolData",
+          "editInfo",
+          "fillPaints",
+          "styleIdForFill",
+          "symbolData"
+        ],
+        "108892:211694": [
+          "derivedSymbolData",
+          "editInfo",
+          "fillPaints",
+          "styleIdForFill",
+          "symbolData"
+        ],
+        "108895:384272": [
+          "editInfo",
+          "fillGeometry",
+          "frameMaskDisabled",
+          "size",
+          "stackChildPrimaryGrow",
+          "stackMode",
+          "stackPrimarySizing",
+          "strokeGeometry",
+          "transform"
+        ],
+        "108895:384273": [
+          "borderBottomWeight",
+          "borderLeftWeight",
+          "borderRightWeight",
+          "borderTopWeight",
+          "editInfo",
+          "horizontalConstraint",
+          "rectangleCornerRadiiIndependent",
+          "stackChildAlignSelf"
+        ]
+      },
+      "sourceName": "应龙 Drafts (Copy)",
+      "assets": {
+        "0503276882896540226bcff65bf8acb20ddd5665": {
+          "sha256": "a14651103d0c7d10a8dbae5e5f50742bb32bb71a5fc6ca9966e742f2b73dccf3",
+          "bytes": 266340,
+          "scope": "local-only",
+          "nodes": [
+            "108928:30"
+          ]
+        },
+        "0ab08c7df88fddc85f9df914e629220a836e236a": {
+          "sha256": "8e165913c6f2b537c79c1ad08fa157f3189ff3feff3d94f75de3ade0352c1259",
+          "bytes": 206846,
+          "scope": "local-only",
+          "thumbnailOf": "23ea0c3dfe917f03d1b6fa9354e59dbf1f36dd02"
+        },
+        "17789cbdc417729b86a1897ef49a4b2663cdecc1": {
+          "sha256": "adbcf8ef322227ef2d71ac7cb96aa848a65cb798c410292c890cd114036d1717",
+          "bytes": 148269,
+          "scope": "local-only",
+          "thumbnailOf": "388e0f9d62a314513b2e4cd3cc5eb82bc3ecd8d8"
+        },
+        "23ea0c3dfe917f03d1b6fa9354e59dbf1f36dd02": {
+          "sha256": "2de437e53cfa715e934a09878d875d11031ae2979a014afd3a1b4efbcd2c4604",
+          "bytes": 2725885,
+          "scope": "local-only",
+          "nodes": [
+            "108928:27"
+          ]
+        },
+        "265cd6e42dd982a46354e71df09b41494fd95db5": {
+          "sha256": "28fa2255cb78c8fd55e78bddf7a29f2218e9f89d7b16eca288575c533a410497",
+          "bytes": 174876,
+          "scope": "local-only",
+          "thumbnailOf": "2ac44b973faf07293505554ab0f4c93ca0711843"
+        },
+        "2ac44b973faf07293505554ab0f4c93ca0711843": {
+          "sha256": "f6d3c648b19d561b339388f99872d0ab12ff2b91ec3111a9db262d1d10334f5b",
+          "bytes": 2725931,
+          "scope": "owner-authorized-publication",
+          "nodes": [
+            "108928:7"
+          ],
+          "path": "knowledge/images/2ac44b973faf07293505554ab0f4c93ca0711843.png"
+        },
+        "388e0f9d62a314513b2e4cd3cc5eb82bc3ecd8d8": {
+          "sha256": "05cb37755fed8acc80fbf558ab4a0784b94586d901ec82c65cac381cf4dc89d9",
+          "bytes": 2255312,
+          "scope": "owner-authorized-publication",
+          "nodes": [
+            "108900:213261"
+          ],
+          "path": "knowledge/images/388e0f9d62a314513b2e4cd3cc5eb82bc3ecd8d8.png"
+        },
+        "39fdb3a113dd3f72e53444cb9e620c4944da3797": {
+          "sha256": "723bd97561ef99685e70c7a9d19075058daa8ad263eb0676233aae54ed112474",
+          "bytes": 91166,
+          "scope": "local-only",
+          "thumbnailOf": "0503276882896540226bcff65bf8acb20ddd5665"
+        },
+        "4b1e7613ffae1d0bb4689a38aa3cdac195c571d7": {
+          "sha256": "5ca9074e62149cc5c6115af1e9544ca18e59a36d89e5a0fec262efb90dc71051",
+          "bytes": 148899,
+          "scope": "local-only",
+          "thumbnailOf": "cd48efcf10c62852fd86753ee106e50c60233adc"
+        },
+        "4fa4c05ffc52af9cde5fdc50a6a17f7371a7ac55": {
+          "sha256": "f9e33c06fb7abf41853d4a3f4c757434abc3d3def6586d947e53d74bde268199",
+          "bytes": 2094295,
+          "scope": "owner-authorized-publication",
+          "nodes": [
+            "108928:17"
+          ],
+          "path": "knowledge/images/4fa4c05ffc52af9cde5fdc50a6a17f7371a7ac55.png"
+        },
+        "574d1212a682a7469034822fd5c01d7fe33a0899": {
+          "sha256": "a2ce4cf3b573417cfd878a51d1380a8180c8b604325807193fe47529c4632bc3",
+          "bytes": 3057041,
+          "scope": "owner-authorized-publication",
+          "nodes": [
+            "108920:213279",
+            "108920:213286"
+          ],
+          "path": "knowledge/images/574d1212a682a7469034822fd5c01d7fe33a0899.png"
+        },
+        "8b89008828ee4a5fb47d5e98a48ac7819a6a2384": {
+          "sha256": "46b8934856df29823a6dbd3e5813bb1eacc0979338bf64079c30b914af2e072b",
+          "bytes": 2725191,
+          "scope": "owner-authorized-publication",
+          "nodes": [
+            "108928:3"
+          ],
+          "path": "knowledge/images/8b89008828ee4a5fb47d5e98a48ac7819a6a2384.png"
+        },
+        "c711e05fbfe323a9edf81d12160f7c16db800ba3": {
+          "sha256": "103ac27d5b7d108783e1b7880fb9ed8bbaff31a037a7eb655ba0c4a926bdbfb5",
+          "bytes": 195575,
+          "scope": "local-only",
+          "thumbnailOf": "574d1212a682a7469034822fd5c01d7fe33a0899"
+        },
+        "ca872d8c18ee953500f73bbae52230492e3413ef": {
+          "sha256": "62aebbd3070bcf466a7390432d54aa11e40e7d693b0e468c88474ecd58f92f3e",
+          "bytes": 146766,
+          "scope": "local-only",
+          "thumbnailOf": "4fa4c05ffc52af9cde5fdc50a6a17f7371a7ac55"
+        },
+        "cae71fdcc49e5d04df7b42b27d0d7b5c6f4ff4ea": {
+          "sha256": "e41303f2fc7cc6e1da52f4641f29a8125636aec414503228e5291fed5d80d895",
+          "bytes": 174245,
+          "scope": "local-only",
+          "thumbnailOf": "8b89008828ee4a5fb47d5e98a48ac7819a6a2384"
+        },
+        "cd48efcf10c62852fd86753ee106e50c60233adc": {
+          "sha256": "257bed18132a8a1a7e81f2e7cab3ffe53b0bbb4473eec00d33682e8165b401d9",
+          "bytes": 2079955,
+          "scope": "owner-authorized-publication",
+          "nodes": [
+            "108928:20"
+          ],
+          "path": "knowledge/images/cd48efcf10c62852fd86753ee106e50c60233adc.png"
+        }
+      },
+      "historicalOnly": [
+        "0376ea8ce72514c544c8424c6b199a97116b9cdf",
+        "398157033d4b1f9e2abc723fe16cc9e853fad702",
+        "5c1e21760f0db04eb49772e3c56b2ab44c9af55e",
+        "75e6c8f88de2ec2d9e168dc5789716b79d7209ed",
+        "8bd64828c590916ea54687f26376bfa55ff75723",
+        "e7686bc3970a0096266eb8ed25a7e9ca2221d441",
+        "ebcda92321bdd767610ddf89495088683fc10a2e",
+        "ed9df67bbbdbc1840b8f7ed137d3369243ce77a8"
+      ],
+      "archiveBytes": 249388960,
+      "archiveSha256": "3dc1513343f05bf3bc3436833b813a5278230df51b981be00149ba4bca987f5c",
+      "verifiedImages": 927
+    }
+  },
+  "sha256": "f9287c8a390c3cfa2d07e714fc62ca436f2ad2cc8d5db3e652f14a1104a03c88"
+}

@@ -1,7 +1,7 @@
 """Offline decoder for self-describing Figma canvas.fig (Kiwi).
 Format references: https://github.com/evanw/kiwi and
 https://github.com/sketch-hq/fig2sketch . No network calls.
-Keep original .fig for lossless binary preservation. Requires zstd CLI for zstd payloads.
+Keep original .fig for lossless binary preservation. Zstandard payloads require the zstd CLI or Node with zlib.zstdDecompressSync.
 """
 import base64, collections, gzip, hashlib, json, pathlib, struct, subprocess, sys, zipfile, zlib
 
@@ -80,6 +80,23 @@ def decoder(r,types):
 def sha(b):return hashlib.sha256(b).hexdigest()
 def dumps(x):return json.dumps(x,ensure_ascii=False,separators=(",",":"),allow_nan=True)
 def guid(g):return str(g["sessionID"])+":"+str(g["localID"]) if isinstance(g,dict) and "sessionID" in g and "localID" in g else None
+def inflate_payload(comp):
+    if not comp.startswith(b"\x28\xb5\x2f\xfd"):
+        return zlib.decompress(comp,-15)
+    try:
+        return subprocess.run(["zstd","-d","-c"],input=comp,capture_output=True,check=True).stdout
+    except FileNotFoundError:
+        # Node is already needed by the prototype engine. Never send design bytes to a service.
+        script = "const z=require('node:zlib');if(!z.zstdDecompressSync)process.exit(42);process.stdout.write(z.zstdDecompressSync(require('node:fs').readFileSync(0)))"
+        try:
+            r=subprocess.run(["node","-e",script],input=comp,capture_output=True)
+        except FileNotFoundError as exc:
+            raise RuntimeError("zstd or a Node runtime with Zstandard support is required") from exc
+        if r.returncode==42:
+            raise RuntimeError("This Node runtime lacks Zstandard. Install zstd or use Node with Zstandard.")
+        r.check_returncode()
+        return r.stdout
+
 def run(path,out):
     out.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(path) as z:
@@ -90,7 +107,7 @@ def run(path,out):
     sb=zlib.decompress(raw[16:16+n],-15)
     m=struct.unpack_from("<I",raw,16+n)[0];comp=raw[20+n:20+n+m]
     if len(raw)!=20+n+m:raise ValueError("unexpected archive length")
-    data=subprocess.run(["zstd","-d","-c"],input=comp,capture_output=True,check=True).stdout if comp.startswith(b"\x28\xb5\x2f\xfd") else zlib.decompress(comp,-15)
+    data=inflate_payload(comp)
     types=schema(sb);r=Reader(data);funcs,get,arr=decoder(r,types)
     msg=next(t for t in types if t[0]=="Message")
     mapping={fid:(name,t,a) for name,t,a,fid in msg[2]}
