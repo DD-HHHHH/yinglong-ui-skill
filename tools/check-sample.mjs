@@ -1,3 +1,4 @@
+import {inspectSelections} from "../core/selection.mjs";
 import {chromium} from "@playwright/test";
 import {probe} from "./probes.mjs";
 import path from "node:path";
@@ -49,6 +50,8 @@ try{
       }),source.nodes.map(({tag,options,value})=>({tag,options,value})));
     }
     delete view.texts;
+    view.selection=await p.evaluate(inspectSelections);
+    report.errors.push(...view.selection.errors);
     report.widths.push(view);
     if([1921,1440,1280,800,390].includes(width))await p.screenshot({path:file("design-"+width+".png"),animations:"disabled",fullPage:true});
   }
@@ -56,6 +59,7 @@ try{
   if(!process.env.YL_QUICK){
     const original=read("source-interactions");
     const tests=await probe(p,source,file,save,"design");
+    for(const t of tests)report.errors.push(...(t.selection?.errors||[]));
     report.interactions=original.map(s=>{
       const t=tests.find(r=>r.id===s.id);
       return {id:s.id,equal:!!t&&!t.error&&!s.error&&s.before===t.before && s.after===t.after,changed:t?.changed,error:t?.error,rows:t?.rows};

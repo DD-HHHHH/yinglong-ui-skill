@@ -5,7 +5,13 @@ description: 根据应龙 Arena 的原始 Figma 设计知识库重建交互 HTML
 
 # 应龙 UI 设计
 
-这是完整仓库的安装入口。以本文件所在目录作为 Skill 根目录，先阅读并遵守[项目 Skill](.agents/skills/yinglong-ui-design/SKILL.md)。所有设计规则、来源优先级和交付条件在该文件中统一维护。不要从调用者项目中的同名文件加载规则。
+
+## 每次调用先确定本次版本
+
+仅在本次任务的第一次加载时，在完整安装目录（包含 tools 的目录）运行 `python tools/sync_skill.py`。用户要求离线时加 `--offline`，要用当前工作树或维护本仓库时加 `--local`。仅当用户明确选择长期跟随此公开仓库 main 并信任其今后代码时，才运行一次 `--enable`。不要替用户默认授权。
+读取返回 JSON 中的 rules 文件，并将 root 作为本次唯一的完整 Skill 根目录，后续所有工具、图层、模板和相对路径均来自该目录。已解析版本后不要再次运行同步程序。若已读取的是同一份规则，直接继续。在同一任务内固定该版本。若 status 为 fallback，说明未完成更新及原因，并使用返回的可用版本。若程序不可用，保留原安装并说明无法核实最新版本。报告实际使用的 revision 前 12 位，未知时说明使用本地文件。
+
+未启用更新时，使用本目录中的[项目 Skill](.agents/skills/yinglong-ui-design/SKILL.md)。
 
 - 核对 [安装说明](INSTALL.md)。首次准备依赖和本地索引执行 `python tools/setup_skill.py --prepare`，以后执行 `python tools/setup_skill.py` 即可核验。不要在调用者的工程目录安装本仓库的依赖。
 - 仅对可信的本地原型执行 `python tools/one_shot.py "原型绝对路径" "新的私有输出目录"`。从实际 DOM、交互路径和业务字段出发，按[工作流程](core/prototype.md)复核每个页面与弹窗。输出目录服从调用者的项目指令。

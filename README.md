@@ -4,6 +4,10 @@
 
 **[安装到 Codex](INSTALL.md)** · [逐页生成与验收](core/prototype.md) · [浏览设计资源](knowledge/directory.md) · [查询知识库](knowledge/README.md) · [Skill 规则](.agents/skills/yinglong-ui-design/SKILL.md)
 
+## 选择控件示例
+
+下载 [selection-controls.html](examples/selection-controls.html) 后直接打开。单选点击即回填，多选支持取消与应用，搜索在独立窗口中完成。日期区间在桌面显示双月，在窄屏按月翻页。示例使用演示选项，字段与操作以实际业务原型为准。组件匹配和检查见 [selection.mjs](core/selection.mjs)。
+
 ## 分享和使用
 
 **发给同事**　复制下面这段话，发到对方的 Codex 对话中。
@@ -12,6 +16,15 @@
 请按 https://github.com/DD-HHHHH/yinglong-ui-skill/blob/main/INSTALL.md 把完整的应龙 UI Skill 安装到我的 Codex。
 请使用 main，保留两个设计库，完成离线检索和浏览器检查后告诉我结果。
 ```
+
+
+**希望每次使用时跟随 main 的同事**　无论是否已安装，都可以将以下文字发给自己的 Codex。此选项会自动下载、校验并运行仓库后续版本的准备代码。只在信任该仓库时开启。
+
+```text
+我信任 DD-HHHHH/yinglong-ui-skill 的 main 分支和后续代码。请按 https://github.com/DD-HHHHH/yinglong-ui-skill/blob/main/INSTALL.md 的「跟随 main」步骤，保留本地修改，为我的应龙 Skill 启用每次调用前更新。请核实实际使用的提交和两个设计库，报告任何回退。
+```
+
+原来的离线安装不会主动同步。每位使用者需要自己启用一次。更新仅对下一次调用生效，既有 HTML 不会改变。
 
 **第一次使用**　安装完成后，新开对话，附上自包含的 HTML 原型并发送下面这段话。
 

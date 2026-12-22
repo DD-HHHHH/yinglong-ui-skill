@@ -1,3 +1,4 @@
+import {controlKind,selectionSpec,matchesSelection} from "./selection.mjs";
 import fs from "node:fs";
 import { catalog, packed, records, styleReferences } from "./current-layers.mjs";
 import { createHash } from "node:crypto";
@@ -171,6 +172,8 @@ export function retrieve(a, viewport) {
   };
 }
 export function kind(n) {
+  const semantic=controlKind(n);
+  if(semantic)return semantic;
   const c = n.attr.class || "",
     t = n.tag;
   if (t === "input")
@@ -350,14 +353,16 @@ export function plan(a, result,symbols=[]) {
       const conflicting=context.length>1 && Math.abs(context[0].score-context[1].score)<1e-6;
       const identified=top && !conflicting && (top.exact || top.field);
       const published=identified?top.publication:null;
+      const spec=k==="Select"?selectionSpec(n,a.nodes):null;
       const options = variants(t)
+        .filter(v=>!spec||matchesSelection({...v,family:lib?.rows.get(v.parent)?.name},spec))
         .map((v) => {
           const geometry = ratio(n.w, v.w) * ratio(n.h, v.h);
           const status =
             state === "disabled"
               ? /disabled[^,=]*=true|状态=disabled|状态=禁用/i.test(v.name)
               : state === "selected"
-                ? /selected[^,=]*=true|状态=selected|状态=选中/i.test(v.name)
+                ? /selected[^,=]*=true|状态=selected|状态=select 选中|状态=选中/i.test(v.name)
                 : /normal|默认|default/i.test(v.name) &&
                   !/禁用=true/i.test(v.name);
           const radius = Number(v.radius) === parseFloat(n.style.borderRadius);
@@ -401,7 +406,7 @@ export function plan(a, result,symbols=[]) {
         context,
         contextAmbiguous:conflicting,
         sourceEvidence:!identified?"unresolved":published?(published.differences.length?"publication-difference":"publication-consistent"):(top.type==="FRAME"?"frame-only":"context-only"),
-        sourceBinding:published || null,
+        sourceBinding:published && (!spec || options.some(v=>v.id===published.id)) ? published : null,
         options,
         pixel,
         partition: lib?.page ?? null,
@@ -423,6 +428,7 @@ export function plan(a, result,symbols=[]) {
       state,
       label: n.label,
       props: {
+        ...(k==="Select"?{selection:selectionSpec(n,a.nodes)}:{}),
         value: n.value,
         options: n.options,
         placeholder: n.attr.placeholder,

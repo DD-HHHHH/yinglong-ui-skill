@@ -1,3 +1,4 @@
+import {inspectSelections} from "../core/selection.mjs";
 import { createHash } from "node:crypto";
 export async function probe(page, a, dir, save, phase, snapshot) {
   const start = page.url(),
@@ -5,7 +6,7 @@ export async function probe(page, a, dir, save, phase, snapshot) {
     seen = new Set();
   for (const n of a.nodes.filter((n) => n.action && n.visible && !n.disabled)) {
     const label = n.label || "",
-      key = n.tag + " " + label.replace(/[\d-]+/g, "#") + " " + n.attr.class;
+      key = n.tag + " " + label.replace(/[\d-]+/g, "#") + " " + n.attr.class + (n.role==="combobox"||n.attr["aria-haspopup"]?"#"+n.id:"");
     if (
       !label ||
       seen.has(key) ||
@@ -13,8 +14,9 @@ export async function probe(page, a, dir, save, phase, snapshot) {
       n.tag === "a"
     )
       continue;
-    if (!["button", "summary", "input", "select"].includes(n.tag)) continue;
-    if (n.tag === "input" && !/搜索|查询|search/i.test(label)) continue;
+    const picker=n.role==="combobox" || ["listbox","menu"].includes(n.attr["aria-haspopup"]);
+    if (!picker && !["button", "summary", "input", "select"].includes(n.tag)) continue;
+    if (!picker && n.tag === "input" && !/搜索|查询|search/i.test(label)) continue;
     seen.add(key);
     cases.push(n);
   }
@@ -46,11 +48,12 @@ export async function probe(page, a, dir, save, phase, snapshot) {
     createHash("sha256").update(JSON.stringify(x)).digest("hex");
   const results = [];
   for (const n of cases) {
+    const combo=n.role==="combobox"||n.attr["aria-haspopup"]==="listbox";
     const row = {
       id: n.id,
       label: n.label,
       action:
-        n.tag === "select" ? "select" : n.tag === "input" ? "fill" : "click",
+        n.tag === "select" ? "select" : n.tag === "input" && !combo ? "fill" : "click",
     };
     try {
       await page.evaluate(() => {
@@ -74,12 +77,13 @@ export async function probe(page, a, dir, save, phase, snapshot) {
       )
         throw Error("DOM changed");
       const before = await state();
-      if (n.tag === "input") await el.fill("YL-QA-000", { timeout: 1200 });
+      if (n.tag === "input" && !combo) await el.fill("YL-QA-000", { timeout: 1200 });
       else if (n.tag === "select")
         await el.selectOption({ index: 1 }, { timeout: 1200 });
       else await el.click({ timeout: 1200 });
       await page.waitForTimeout(270);
       const after = await state();
+      row.selection=await page.evaluate(inspectSelections);
       Object.assign(row, {
         changed: hash(before) !== hash(after),
         contentChanged: before.text !== after.text,

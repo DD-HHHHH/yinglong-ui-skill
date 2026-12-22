@@ -78,7 +78,7 @@ async function scan(page, name, onlyData = false) {
           .trim();
       const action =
         e.matches(
-          "button,input,textarea,select,a,summary,[tabindex],[onclick],[role=tab],[role=button],[role=checkbox]",
+          "button,input,textarea,select,a,summary,[tabindex],[onclick],[role=tab],[role=button],[role=checkbox],[role=radio],[role=combobox],[role=option],[aria-haspopup=listbox],[aria-haspopup=menu]",
         ) ||
         (s.cursor === "pointer" &&
           getComputedStyle(e.parentElement).cursor !== "pointer");
@@ -107,9 +107,9 @@ async function scan(page, name, onlyData = false) {
           text,
         value: e.value,
         checked: e.checked,
-        disabled: e.disabled,
+        disabled: e.disabled || e.getAttribute("aria-disabled")==="true",
         selected: e.matches(
-          ":checked,[aria-selected=true],[aria-current=true],.active,.selected",
+          ":checked,[aria-checked=true],[aria-selected=true],[aria-current=true],.active,.selected",
         ),
         options: e.options
           ? [...e.options].map((o) => ({ value: o.value, label: o.label }))
@@ -219,6 +219,8 @@ try {
               y.visible &&
               y.tag === n.tag &&
               y.attr.class === n.attr.class &&
+              y.attr["aria-expanded"] === n.attr["aria-expanded"] &&
+              y.attr["aria-selected"] === n.attr["aria-selected"] &&
               y.label === n.label,
           ),
       );

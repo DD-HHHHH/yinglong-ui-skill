@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>应龙 · 选择控件</title>
+<style>
+:root{--p:#5755ff;--line:#e5e6eb;--arena-font-ui:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:#1d2129;font:14px/1.55 var(--arena-font-ui);background:#f7f8fa}
+main{max-width:1032px;margin:8vh auto;padding:24px}
+h1{margin:8px 0;font-size:28px}small{font-weight:600;letter-spacing:2px;color:var(--p)}
+p{color:#657184;margin:0 0 26px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:8px}
+button,select,input{font:inherit;cursor:pointer;color:inherit;background:#fff;border:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--p)}
+.field{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #dcdfe6;border-radius:4px;height:32px;width:100%;padding:0 8px;margin-top:8px;background:white}
+.field span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.field::after{content:"";width:6px;height:6px;border:solid #86909c;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 4px 4px;flex:none}
+.field[aria-expanded=true]{border-color:var(--p)}
+.field[aria-expanded=true]::after{transform:rotate(225deg);margin-top:6px;border-color:var(--p)}
+.popup{position:fixed;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;z-index:120}
+.picker-foot,.cal-head,.date-inputs,.choice-tools{display:flex;align-items:center}
+.pick-options,.pick-categories{overflow:auto}
+.pick-options .option-names{text-align:left}.push{flex:1}
+.picker-foot,.advanced-head{border-top:1px solid var(--line)}
+.bt{border-radius:4px}.link,[aria-pressed=true].chosen-only{color:var(--p)}
+.primary,.calendar .endpoint{color:white;background:var(--p)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.calendar button{border-radius:4px;padding:0}.calendar button:hover{background:#e8e6ff}
+.calendar span{color:#86909c}.calendar .today{color:var(--p);font-weight:600}
+.date-inputs input{min-width:0;width:45%;border:1px solid #dcdfe6}
+.chooser-head input{width:100%;border:1px solid #dcdfe6;border-radius:4px;padding:5px 10px;cursor:text}
+.no-match{padding:16px;color:#86909c}.advanced:before{pointer-events:none}
+#floating .popup:not(.row-menu){border:0;box-shadow:0 4px 16px rgba(29,33,41,.13),0 1px 5px rgba(29,33,41,.08);border-radius:6px;background:#fff;outline:none;overscroll-behavior:contain}
+#floating .popup:not(.choose-tag,.date-pop,.row-menu),#floating .pick-options,#floating .pick-categories{
+ padding:8px 6px;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#d8dce6 transparent
+}
+#floating .popup:not(.choose-tag,.date-pop,.row-menu){max-height:min(368px,calc(100dvh - 16px))}
+#floating .choose-tag.quick .pick-options{height:188px;max-height:188px;min-height:64px;flex:0 1 188px;position:relative;scroll-padding:8px;scrollbar-width:none}
+#floating .quick .pick-options::-webkit-scrollbar{width:0}
+#floating .quick :is(.advanced-head,.chooser-head,.modes,.choice-tools,.picked),#floating [hidden]{display:none!important}
+#floating .menu-row,#floating .choose-tag .pick-options button.option{
+ width:100%;height:28px;min-height:28px;display:flex;align-items:center;gap:8px;justify-content:flex-start;padding:0 8px;margin:0;line-height:22px;font-size:14px;font-weight:400;color:#1d2129;background:white;white-space:nowrap;border-radius:4px;border:none;text-align:left
+}
+#floating .menu-row+.menu-row,#floating .option+.option{margin-top:8px!important}
+#floating .menu-row>span,#floating .option-names{display:block;flex:1;min-width:0;font-size:14px;line-height:22px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#floating .menu-row:is(:hover,:focus-visible),#floating .choose-tag .pick-options button.option:not(:disabled):is(:hover,:focus-visible){background:#f2f3f5;outline:none}
+#floating .menu-row.is-current,#floating .choose-tag .pick-options button.option.on{background:#f2f0ff;color:var(--p)}
+#floating .menu-row.is-current:hover,#floating .choose-tag .pick-options button.option.on:hover{background:#e8e6ff}
+#floating .choose-tag .pick-options button.option:disabled{color:#c9cdd4;cursor:not-allowed}
+#floating .choose-tag .option em{color:#86909c;flex-shrink:0}
+#floating .choose-tag .tick.square{width:16px;height:16px;border-radius:4px;box-sizing:border-box;display:grid;place-items:center;flex:none;background:#fff;border:1px solid #dcdfe6}
+#floating .choose-tag .tick:before,#floating .choose-tag .tick:after{content:none!important}
+#floating .choose-tag .option.on .tick.square{background:var(--p);border-color:var(--p);color:white}
+#floating .choose-tag .option:disabled .tick.square{background:#f2f3f5}
+#floating .picker-foot{padding:8px 12px;min-height:46px;gap:8px;flex:none;border-top:1px solid #e5e6eb}
+#floating .picker-foot .bt{font-size:13px;height:28px;min-width:0;min-height:0;padding:0 10px;flex:none}
+#floating .picker-foot .bt.link{padding:0 3px}
+#floating .quick .picker-foot{gap:4px;padding:6px 9px;min-height:40px}
+#floating .quick .picker-foot .bt{height:24px;font-size:12px;padding:0 7px}
+#floating .advanced-open{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--p);white-space:nowrap;font-size:12px;flex:none;padding:3px}
+#floating .advanced-open .search-symbol{background-color:var(--p);width:14px;height:14px}
+#floating .advanced-open:hover{background:#f2f0ff;border-radius:4px}
+#floating .quick .picker-foot .push{min-width:0}
+#floating:has(.advanced):before{content:"";position:fixed;inset:0;background:rgba(29,33,41,.34);z-index:119}
+#floating .choose-tag.advanced{top:50%;left:50%;transform:translate(-50%,-50%);max-width:calc(100vw - 24px);max-height:calc(100dvh - 32px);border-radius:10px}
+#floating .advanced .advanced-head{display:flex;justify-content:space-between;align-items:center;font-size:17px;padding:12px 20px 12px 24px;border-bottom:1px solid var(--line)}
+#floating .advanced .chooser-head{padding:18px 24px 10px}
+#floating .advanced .chooser-head .keyword-field{height:32px}
+#floating .advanced .choice-tools,#floating .advanced .modes{padding:4px 24px 12px;gap:16px;font-size:13px;justify-content:flex-start}
+#floating .advanced .chosen-only{font-size:13px}
+#floating .advanced .choice-tools .category-trigger{max-width:48%}
+#floating .advanced :is(.pick-options,.pick-categories){height:332px;max-height:none;padding:8px 16px;position:relative}
+#floating .advanced .option .context{color:#86909c;max-width:52%;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+#floating .advanced .picker-foot{padding:14px 24px}
+#floating .picked{font-size:12px;color:#86909c}
+#floating .date-pop{display:block;overflow:auto}
+#floating .cal-pair{display:grid;grid-template-columns:repeat(2,1fr);padding:0 4px}
+#floating .month-panel{min-width:0;padding:12px 8px 14px}
+#floating .cal-head{display:flex;gap:4px;align-items:center;padding:0 0 12px}
+#floating .cal-head select{font:14px var(--arena-font-ui);border:1px solid #dcdfe6;height:32px;border-radius:4px;color:#1d2129;background:#fff;padding:0 3px}
+#floating .cal-head button{display:flex;align-items:center;justify-content:center;width:25px;height:28px;min-width:0;padding:0;color:#1d2129}
+#floating .calendar{padding:0;gap:2px 0}
+#floating .calendar :is(button,span){height:28px;font-size:14px;line-height:28px}
+#floating .calendar .adjacent{color:#c9cdd4}
+#floating .calendar .in-range{border-radius:0;background:#f2f0ff}
+#floating .calendar .endpoint{background:var(--p);color:white}
+#floating .date-inputs{padding:6px 14px 12px}
+#floating .date-pop .picker-foot{flex-wrap:wrap;gap:6px}
+@media(max-width:580px){#floating .cal-pair{grid-template-columns:1fr}#floating .date-pop{width:min(350px,calc(100vw - 16px))!important}#floating .month-panel+.month-panel{display:none}#floating .date-pop .picker-foot{padding:8px;gap:4px}#floating .date-pop .picker-foot .bt{font-size:12px;padding:0 4px}#floating .advanced .picker-foot{padding:12px;gap:5px}#floating .advanced .picked{display:none}#floating .advanced .choice-tools,#floating .advanced .modes{gap:8px;padding:6px 14px}#floating .advanced .chooser-head{padding:12px 14px}#floating .advanced .choice-tools .category-trigger{max-width:40%}}
+#floating .advanced-open .search-symbol{background-color:transparent}
+#floating .quick{container-type:inline-size}
+@container(max-width:200px){
+ #floating .quick .picker-foot{padding:6px;gap:2px}
+ #floating .quick .advanced-open .search-symbol{display:none}
+ #floating .quick .picker-foot .bt{padding:0 5px}
+}
+@container(max-width:156px){
+ #floating .quick .picker-foot{flex-wrap:wrap;justify-content:flex-end}
+ #floating .quick .picker-foot .advanced-open{margin-right:auto}
+ #floating .quick .picker-foot .push{display:none}
+}
+#floating .quick .pick-options{overflow-y:auto}
+#floating .popup.quick .option.on:not(:hover){background:#f2f0ff}
+#floating .cal-head .iconbtn{background:none;border:none}
+#floating .cal-head select:focus-visible{outline:1px solid var(--p)}
+#floating .pick-options .option.on .tick svg{display:block}
+#floating .menu-row+.menu-row{margin-top:8px}
+#floating .menu-row .ic{flex:none}
+#floating .advanced .choice-tools .category-trigger{min-width:0}
+#floating .advanced .choice-tools .category-trigger .trim{min-width:0}
+</style>
+</head>
+<body>
+<main>
+<small>YINGLONG　/　SELECT</small>
+<h1>选择控件</h1>
+<p>单选即时回填，多选点击「应用」后生效。按 Esc 取消本次操作。</p>
+<section>
+<div>单选<button id="single" class="field" role="combobox" aria-label="单选" aria-expanded="false" aria-haspopup="dialog" data-multiple="false"></button></div>
+<div>多选<button id="multi" class="field" role="combobox" aria-label="多选" aria-expanded="false" aria-haspopup="dialog" data-multiple="true"></button></div>
+<div>日期区间<button id="date" class="field" aria-haspopup="dialog" aria-expanded="false"><span>请选择日期</span></button></div>
+</section>
+</main>
+<div id="floating"></div>
+<script>
+"use strict";
+const $=selector=>document.querySelector(selector),float=$('#floating');
+const values={single:[],multi:[],date:[]};
+const choices=['草稿','待审核','审核中','已通过','已驳回','已归档'];
+const button=(action,text,icon,style,key='')=>`<button data-a="${action}" class="bt ${style}" data-k="${key}">${text}</button>`;
+const ib=(action,icon,label,key)=>`<button aria-label="${label}" data-a="${action}" data-k="${key}">${key==='-1'?'‹':'›'}</button>`;
+const dt=v=>new Date(v);
+function fmtDay(v){
+ const d=dt(v),pad=x=>String(x).padStart(2,'0')
+ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())
+}
+let pop;
+const selectIds = {
+ single:['30477:106258','30601:106922','30829:112821','30829:112833'],
+ multi:['30661:107725','30661:107773','30829:112857','30829:112869']
+}
+function faceId(m,filled,open=false){return selectIds[m?'multi':'single'][Number(!!filled)+2*Number(open)]}
+function choiceId(m,on,disabled){
+ return m?(disabled?'30818:109007':on?'30829:115254':'30818:109001'):(disabled?'30818:108981':on?'30829:115242':'30818:108972')
+}
+function calendarMonth(month,offset){
+ const d=dt(month+'-01T12:00:00');d.setMonth(d.getMonth()+offset)
+ return d
+}
+function paintCal(){
+ const p=pop, today=fmtDay(Date.now())
+ function panel(offset){
+  const m=calendarMonth(p.month,offset), y=m.getFullYear(), mo=m.getMonth()
+  const b=dt(m);b.setDate(1-(m.getDay()+6)%7)
+  const cells=Array.from({length:42},(_,i)=>{
+   const n=new Date(b);n.setDate(b.getDate()+i);const stamp=fmtDay(n)
+   if(n.getMonth()!==mo)return `<span class="adjacent" aria-hidden="true">${n.getDate()}</span>`
+   const end=stamp===p.from||stamp===p.to,range=stamp>p.from&&stamp<p.to
+   return `<button data-a="day" data-k="${stamp}" aria-label="${stamp}" aria-pressed="${range||end}" class="${stamp===today?'today':''} ${range?'in-range':''} ${end?'endpoint':''}">${n.getDate()}</button>`
+  }).join('')
+  const sel=(which,value,arr)=>`<select aria-label="${offset?'右':'左'}侧${which==='year'?'年份':'月份'}" data-offset="${offset}" data-calendar="${which}">${arr.map(v=>`<option value="${v}" ${v===value?'selected':''}>${v}${which==='year'?'年':'月'}</option>`).join('')}</select>`
+  return `<div class="month-panel"><div class="cal-head">${sel('month',mo+1,Array.from({length:12},(_,i)=>i+1))}${sel('year',y,Array.from({length:41},(_,i)=>y+i-20))}<div class="push"></div>${ib('month','chevron-left','上个月','-1')}<button data-a="cal-today" aria-label="回到本月" title="回到本月">○</button>${ib('month','chevron-right','下个月','1')}</div>
+  <div class="calendar">${[...'一二三四五六日'].map(v=>`<span>${v}</span>`).join('')}${cells}</div></div>`
+ }
+ const box=float.firstChild
+ box.dataset.reference='components/37035:305079'
+ box.innerHTML=`<div class="cal-pair">${panel(0)+panel(1)}</div>
+ <div class="date-inputs" ${p.manual?'':'hidden'}><input type="date" id="from-date" aria-label="开始日期" value="${p.from}"><i>—</i><input type="date" id="to-date" aria-label="结束日期" value="${p.to}"></div>
+ <div class="picker-foot">${[1,7,30].map(n=>button('days',n===1?'今天':`近 ${n} 天`,'','link',n)).join('')}${button('manual-date','手动输入','','link')}${button('clear-date','清除','','link')}<span class="push"></span>${button('cancel-pop','取消','','plain compact')}${button('date-ok','应用','','primary compact')}</div>`
+ place()
+}
+
+function render(){
+ for(const id of ['single','multi']){
+  const field=$('#'+id),entry=values[id];
+  field.innerHTML='<span>'+(entry.join('、')||'请选择内容')+'</span>'
+  field.dataset.source=faceId(id==='multi',entry.length,false)
+ }
+ $('#date span').textContent=values.date.join(' 至 ')||'请选择日期'
+}
+function place(){
+ if(!pop||pop.advanced)return;
+ const panel=float.firstChild,b=pop.anchor.getBoundingClientRect()
+ panel.style.left=Math.max(8,Math.min(b.left,innerWidth-panel.offsetWidth-8))+'px'
+ panel.style.top=Math.max(8,Math.min(b.bottom+8,innerHeight-panel.offsetHeight-8))+'px'
+}
+function closePanel(){
+ if(!pop)return
+ const a=pop.anchor
+ a.setAttribute('aria-expanded','false')
+ float.replaceChildren();pop=null;render();a.focus()
+}
+function draw(){
+ const b=float.firstChild,p=pop,m=p.multi
+ if(p.id==='date'){paintCal();return}
+ b.className='popup choose-tag '+(p.advanced?'advanced':'quick')
+ b.style.cssText='width:'+(p.advanced?560:p.anchor.offsetWidth)+'px'
+ p.anchor.dataset.source=faceId(m,p.draft.length,true)
+ b.innerHTML=(p.advanced?'<header class="advanced-head"><strong>搜索与筛选</strong><button data-a="cancel-pop" aria-label="关闭">×</button></header><div class="chooser-head"><input type="search" aria-label="搜索" placeholder="搜索选项"></div>':'')+
+ `<div role="listbox" aria-label="选项" aria-multiselectable="${m}" class="pick-options"></div>
+ <div class="picker-foot">${p.advanced?button('clear','清空','','link'):'<button class="advanced-open" data-a="advanced">搜索与筛选</button>'}<span class="push"></span>${m?button('cancel-pop','取消','','plain')+button('apply','应用','','primary'):''}</div>`
+ options();place()
+ if(p.advanced)$('.chooser-head input').focus()
+ else b.focus()
+}
+function options(){
+ const m=pop.multi,list=$('.pick-options'),query=$('.chooser-head input')?.value.trim()||''
+ list.innerHTML=choices.map((name,i)=>{
+  if(!name.includes(query))return ''
+  const on=pop.draft.includes(name),disabled=i===5
+  return `<button role="option" class="option ${on?'on':''}" data-source="${choiceId(m,on,disabled)}" data-a="choose" data-k="${i}" aria-selected="${on}" ${disabled?'disabled':''}>${m?'<span class="tick square" aria-hidden="true">'+(on?'✓':'')+'</span>':''}<span class="option-names">${name}</span></button>`
+ }).join('')||'<div class="no-match">没有匹配的选项</div>'
+ pop.anchor.dataset.source=faceId(m,pop.draft.length,true)
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button')
+ if(!float.contains(e.target)){
+  const same=pop?.anchor===el;closePanel()
+  if(same||!el?.matches('.field'))return
+  const id=el.id, [from='',to='']=values.date
+  pop={id,anchor:el,multi:id==='multi',draft:[...values[id]],from,to,month:(from||fmtDay(Date.now())).slice(0,7)}
+  el.setAttribute('aria-expanded','true')
+  float.innerHTML='<div tabindex="-1" class="popup date-pop" role="dialog" aria-label="选择" style="width:560px"></div>'
+  draw();if(id==='date')float.firstChild.focus();return
+ }
+ if(!el||!pop)return
+ const k=el.dataset.k
+ switch(el.dataset.a){
+ case 'advanced':pop.advanced=true;draw();break
+ case 'clear':pop.draft=[];if(pop.multi){options();break}values.single=[];closePanel();break
+ case 'choose':{
+  const name=choices[k]
+  if(!pop.multi){values.single=[name];closePanel();break}
+  pop.draft=pop.draft.includes(name)?pop.draft.filter(x=>x!==name):[...pop.draft,name]
+  options();$('.option[data-k="'+k+'"]').focus({preventScroll:true});break
+ }
+ case 'apply':values.multi=pop.draft;closePanel();break
+ case 'cancel-pop':closePanel();break
+ case 'cal-today':pop.month=fmtDay(Date.now()).slice(0,7);paintCal();break
+ case 'month':pop.month=fmtDay(calendarMonth(pop.month,+k)).slice(0,7);paintCal();break
+ case 'manual-date':pop.manual=!pop.manual;paintCal();break
+ case 'day':if(!pop.from||pop.to){pop.from=k;pop.to=''}else{[pop.from,pop.to]=[pop.from,k].sort()}paintCal();break
+ case 'days':{const d=new Date();pop.to=fmtDay(d);d.setDate(d.getDate()-Number(k)+1);pop.from=fmtDay(d);pop.month=pop.from.slice(0,7);paintCal();break}
+ case 'clear-date':values.date=[];closePanel();break
+ case 'date-ok':{
+  const from=$('#from-date').value,to=$('#to-date').value
+  if(!from||!to||from>to){pop.manual=true;paintCal();const end=$('#to-date');end.setCustomValidity('请选择完整且顺序正确的区间');end.reportValidity();break}
+  values.date=[from,to];closePanel();break
+ }
+ }
+})
+float.addEventListener('input',e=>{
+ if(e.target.type==='search')options()
+ if(e.target.type==='date'){pop[e.target.id==='from-date'?'from':'to']=e.target.value;$('#to-date').setCustomValidity('')}
+})
+float.addEventListener('change',e=>{
+ const t=e.target;if(!t.dataset.calendar)return
+ const offset=+t.dataset.offset,d=calendarMonth(pop.month,offset)
+ if(t.dataset.calendar==='month')d.setMonth(+t.value-1);else d.setFullYear(+t.value)
+ d.setMonth(d.getMonth()-offset);pop.month=fmtDay(d).slice(0,7);paintCal()
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closePanel()
+ if(!pop||pop.id==='date'||!['ArrowUp','ArrowDown'].includes(e.key))return
+ const list=[...float.querySelectorAll('.option:not(:disabled)')];if(!list.length)return
+ const i=list.indexOf(e.target),step=e.key==='ArrowUp'?-1:1
+ e.preventDefault();list[i<0?(step>0?0:list.length-1):(i+step+list.length)%list.length].focus()
+})
+window.addEventListener('resize',place)
+window.addEventListener('scroll',place)
+render()
+</script>
+</body>
+</html>
