@@ -1,6 +1,6 @@
 # 应龙 UI Skill · Yinglong UI Skill
 
-把一份可信的 HTML 交互原型交给 Codex，生成一份能离线打开的应龙设计样板。页面内容、业务数据和操作逻辑来自原型，视觉样式和组件依据来自仓库里的两份 Figma 设计库。准备完成后，无需登录 Figma 或逐页提供链接。
+把一份 HTML 交互原型交给 Codex，生成一份能离线打开的应龙设计样板。页面内容、业务数据和操作逻辑来自原型，视觉样式和组件依据来自仓库里的两份 Figma 设计库。准备完成后，无需登录 Figma 或逐页提供链接。
 
 **[安装到 Codex](INSTALL.md)** · [逐页生成与验收](core/prototype.md) · [浏览设计资源](knowledge/directory.md) · [查询知识库](knowledge/README.md) · [Skill 规则](.agents/skills/yinglong-ui-design/SKILL.md)
 
